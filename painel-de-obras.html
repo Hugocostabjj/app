@@ -6,7 +6,7 @@
 <!-- CONEXÃO COM O BANCO: cole aqui a Project URL e a chave PÚBLICA (anon ou publishable). Nunca a service_role. -->
 <meta name="supabase-url" content="https://livaqbvyqpkfmssqllfn.supabase.co">
 <meta name="supabase-key" content="sb_publishable_7LuBukdPaWlQF7b3k1EdQQ_pV_3_S2I">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KOI+s8ZKxZan4Q6wjW5YZUCAAwAA5sXuFvVTRqI+wUo=' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://*.supabase.co wss://*.supabase.co https://brasilapi.com.br https://open.cnpja.com; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V3VO/GH5mQij3CRBaXd+P4OfZ9ntaG2uNYqY+WtZ5wo=' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://*.supabase.co wss://*.supabase.co https://brasilapi.com.br https://open.cnpja.com; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel de Obras</title>
@@ -317,6 +317,36 @@ select.small{width:auto;padding:6px 8px;font-size:12px;border-radius:7px;}
 .auth-check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 18px;font-size:13.5px;line-height:1.5;color:var(--ink-secondary);cursor:pointer;}
 .auth-check input{width:18px;height:18px;margin:2px 0 0;flex-shrink:0;accent-color:var(--accent);cursor:pointer;}
 .auth-check a,.auth-docs a,.auth-legal a{color:var(--accent-text);font-weight:600;}
+/* cadastro guiado */
+.onb-prog{height:6px;border-radius:6px;background:var(--border);overflow:hidden;margin-bottom:8px;}
+.onb-prog i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .3s ease;}
+.onb-passo{font-size:12.5px;font-weight:600;color:var(--ink-muted);margin:0 0 18px;}
+.auth-onb .auth-card{max-width:460px;}
+.onb-lista{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;font-size:15px;color:rgba(238,243,248,.9);}
+.onb-lista li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;}
+.onb-lista svg{width:20px;height:20px;margin-top:2px;color:#f08a5d;}
+.onb-resumo span{overflow-wrap:anywhere;}
+.onb-ops{border:0;margin:0 0 18px;padding:0;display:grid;gap:10px;min-width:0;}
+.onb-op{position:relative;display:block;cursor:pointer;}
+.onb-op input{position:absolute;opacity:0;width:1px;height:1px;}
+.onb-op span{display:flex;flex-direction:column;gap:2px;padding:13px 16px 13px 46px;border:1.5px solid var(--border-strong);border-radius:12px;background:var(--bg-surface);font-size:14.5px;transition:border-color .15s, box-shadow .15s;}
+.onb-op span::before{content:"";position:absolute;left:16px;top:16px;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink-muted);background:var(--bg-surface);}
+.onb-op small{font-size:12.5px;color:var(--ink-secondary);}
+.onb-op:hover span{border-color:var(--accent);}
+.onb-op input:checked + span{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+.onb-op input:checked + span::before{border-color:var(--accent);background:radial-gradient(var(--accent) 0 4px, var(--bg-surface) 5px);}
+.onb-op input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px;}
+.auth-field .opc{font-weight:400;color:var(--ink-muted);}
+.senha-regras{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-muted);}
+.senha-regras li::before{content:"○ ";}
+.senha-regras li.ok{color:var(--good);}
+.senha-regras li.ok::before{content:"✓ ";}
+.onb-pronto{margin:0 0 18px;padding-left:20px;display:grid;gap:8px;font-size:14.5px;color:var(--ink-secondary);}
+.onb-atalhos-tit{font-weight:700;margin:0 0 8px;font-size:14.5px;}
+.onb-atalhos{display:grid;gap:8px;margin-bottom:16px;}
+.onb-atalho{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;font-size:14px;padding:11px 14px;border:1.5px solid var(--border-strong);border-radius:12px;background:var(--bg-surface);color:var(--ink-primary);cursor:pointer;}
+.onb-atalho:hover{border-color:var(--accent);}
+.onb-atalho small{font-size:12.5px;color:var(--ink-secondary);}
 .auth-docs{margin:0 0 16px;font-size:14.5px;}
 .cal-antigas{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--critical-soft);color:var(--ink-primary);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;}
 .qzpaga-foot{flex-wrap:wrap;gap:8px;}
@@ -562,6 +592,10 @@ select.small{width:auto;padding:6px 8px;font-size:12px;border-radius:7px;}
   .auth-hero{padding:28px 24px;}
   .auth-hero h2{margin:22px 0 10px;font-size:32px;}
   .auth-specs{display:none;}
+  /* no celular o cadastro guiado mostra só a marca no topo; o formulário vem logo depois */
+  .auth-onb .auth-hero{padding:16px 20px;}
+  .auth-onb .auth-hero h2,.auth-onb .auth-hero p,.auth-onb .onb-lista{display:none;}
+  .auth-onb .auth-side{align-items:flex-start;padding-top:24px;}
 }
 /* ---------- lançamento rápido / contas / calendário ---------- */
 .fab{position:fixed;right:max(20px, env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;
@@ -3542,7 +3576,8 @@ function appUrl(){ return location.href.split('#')[0].split('?')[0]; }
 function fieldEmail(val, ro){ return '<div class="auth-field"><label for="auth-id">E-mail</label><input id="auth-id" type="email" autocomplete="username" required value="'+esc(val||'')+'"'+(ro?' readonly':'')+'></div>'; }
 function fieldPass(label, id, ac, meter){
   return '<div class="auth-field"><label for="'+id+'">'+label+'</label><div class="auth-pass"><input id="'+id+'" type="password" autocomplete="'+ac+'" required><button type="button" class="auth-eye" data-for="'+id+'">Mostrar</button></div>'+
-    (meter?'<div class="auth-meter"><i id="auth-meter"></i></div>':'')+'</div>';
+    (meter?'<div class="auth-meter"><i id="auth-meter"></i></div>' +
+      '<ul class="senha-regras" id="senha-regras" aria-live="polite"><li data-r="len">Pelo menos 8 caracteres</li><li data-r="letra">Letras</li><li data-r="num">Números</li></ul>':'')+'</div>';
 }
 function fieldCode(){ return '<div class="auth-field"><label for="auth-code">Código recebido no e-mail</label><input id="auth-code" class="auth-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="000000" required></div>'; }
 function linkBtn(view, txt){ return '<button type="button" class="auth-link" data-view="'+view+'">'+txt+'</button>'; }
@@ -3555,7 +3590,10 @@ var TERMOS_VERSAO = '2026-10-22';
 // sem tela de aceite, sem caixa no cadastro e sem links para páginas que não existem. Mude para true ao publicar as páginas legais.
 var TERMOS_PUBLICADOS = false;
 function ehDocLegal(arq){ return /^(termos|privacidade|reembolso)\.html/.test(arq); }
+// enquanto as páginas legais não estão no ar, as regras de cancelamento/reembolso abrem a resposta da Central de Ajuda
+var DOC_NA_AJUDA = {'termos.html#cancelamento':'ajuda.html#cancelar', 'reembolso.html':'ajuda.html#reembolso'};
 function linkDoc(arq, txt){
+  if(!TERMOS_PUBLICADOS && DOC_NA_AJUDA[arq]) arq = DOC_NA_AJUDA[arq];
   if(!TERMOS_PUBLICADOS && ehDocLegal(arq)) return txt;
   return '<a href="'+arq+'" target="_blank" rel="noopener">'+txt+'</a>';
 }
@@ -3577,11 +3615,11 @@ function renderAuth(){
     body=fieldEmail(authEmail)+fieldPass('Senha','auth-pass','current-password')+
       '<div class="auth-row">'+linkBtn('forgot','Esqueci a senha')+'</div>';
     btn='Entrar';
-    foot='É uma construtora nova? '+linkBtn('signup','Criar conta de administrador');
+    foot='Ainda não tem conta? '+linkBtn('signup','Experimente grátis');
   }else if(v==='signup'){
-    titulo='Criar conta'; sub='Esta conta será a administradora de uma construtora nova, com o painel vazio. Vamos enviar um código para confirmar o e-mail.';
-    body=fieldEmail(authEmail)+fieldPass('Senha','auth-pass','new-password',true)+fieldPass('Confirmar senha','auth-pass2','new-password')+fieldAceite();
-    btn='Criar conta e enviar código';
+    titulo='Experimente grátis'; sub='Crie sua conta e teste todas as funções, sem cartão. Vamos enviar um código para confirmar o seu e-mail.';
+    body=fieldEmail(authEmail)+fieldPass('Crie uma senha','auth-pass','new-password',true)+fieldAceite();
+    btn='Continuar';
     foot='Já tem conta ou recebeu convite? '+linkBtn('login','Entrar');
   }else if(v==='signup-code'){
     titulo='Confirme seu e-mail'; sub='Enviamos um código para <b>'+esc(authEmail)+'</b>. Digite-o abaixo.';
@@ -3638,22 +3676,35 @@ function renderAuth(){
   }else if(v==='config'){
     titulo='Painel indisponível'; body='<div class="auth-warn">'+esc(configErro)+'</div>';
   }else if(v==='nova-construtora'){
-    titulo='Cadastre sua construtora'; sub='Informe o CNPJ. Razão social, endereço e situação vêm da base pública da Receita Federal. Você será o administrador.';
+    titulo='Qual é a sua empresa?'; sub='Informe o CNPJ: razão social e endereço vêm da base pública da Receita Federal. Você será o administrador, quem convida a equipe e cuida da assinatura.';
     body=cnpjFormHtml('auth')+fieldDeclaraCnpj();
-    btn='Criar construtora e entrar';
+    btn='Continuar';
     foot='Entrou com o e-mail errado? <button type="button" class="auth-link" id="auth-sair">Sair</button>';
+  }else if(v==='perfil' && ONB){
+    var qn = ONB_PERGUNTAS[ONB.passo];
+    titulo = qn ? qn.titulo : 'Qual é a primeira obra?';
+    sub = qn ? qn.sub : 'Cadastramos para você já entrar com ela pronta. Valores e orçamento você preenche depois.';
+    body = perguntaOnbHtml();
+    btn = 'Continuar';
+    foot = (ONB.passo>0?'<button type="button" class="auth-link" data-onb="voltar">Voltar</button> &nbsp;·&nbsp; ':'')+'<button type="button" class="auth-link" data-onb="pular">'+(qn?'Pular esta pergunta':'Pular, cadastro depois')+'</button>';
+  }else if(v==='pronto' && ONB){
+    titulo='Tudo pronto!'; sub='Seu teste grátis já começou, com todas as funções liberadas.';
+    body = prontoOnbHtml(); btn='Abrir o painel';
+    foot = '<a class="auth-link" href="ajuda.html" target="_blank" rel="noopener">Ver a Central de Ajuda</a>';
   }
 
+  var onb = passoOnb()>0;
   var html =
-  '<div class="auth-wrap">' +
+  '<div class="auth-wrap'+(onb?' auth-onb':'')+'">' +
     '<section class="auth-hero">' +
       '<a class="auth-brand" href="index.html" style="text-decoration:none"><div class="brand-mark" aria-hidden="true">O</div><b>Painel de Obras</b></a>' +
+      (onb ? heroOnbHtml() :
       '<div><h2>Cada real da obra, <em>no lugar certo.</em></h2>' +
       '<p>Lançamentos, quinzenas da equipe, materiais e saldo por obra, num só painel.</p>' +
-      '<div class="auth-specs"><div><strong>Financeiro</strong>receitas e despesas</div><div><strong>Equipe</strong>diárias e contratos</div><div><strong>Materiais</strong>orçado x comprado</div></div></div>' +
+      '<div class="auth-specs"><div><strong>Financeiro</strong>receitas e despesas</div><div><strong>Equipe</strong>diárias e contratos</div><div><strong>Materiais</strong>orçado x comprado</div></div></div>') +
       '<div></div>' +
     '</section>' +
-    '<section class="auth-side"><form class="auth-card" id="auth-form" novalidate>' +
+    '<section class="auth-side"><form class="auth-card" id="auth-form" novalidate>' + progressoOnbHtml() +
       '<h1 class="auth-title">'+titulo+'</h1>'+(sub?'<p class="auth-sub">'+sub+'</p>':'<div style="height:14px"></div>') + body +
       (btn?'<button type="submit" class="btn btn-accent auth-submit" id="auth-btn">'+btn+'</button>':'') +
       '<div class="auth-msg" id="auth-msg" role="status"></div>' +
@@ -3686,7 +3737,15 @@ function wireAuth(){
       Array.prototype.forEach.call(f.querySelectorAll('.auth-eye'), function(x){ x.textContent=show?'Ocultar':'Mostrar'; }); };
   });
   var meter=document.getElementById('auth-meter'), pass=document.getElementById('auth-pass');
-  if(meter&&pass) pass.oninput=function(){ var sc=forcaSenha(pass.value); meter.style.width=(sc*20)+'%'; meter.style.background= sc<=2?'var(--critical)':(sc<=3?'var(--warning)':'var(--good)'); };
+  if(meter&&pass) pass.oninput=function(){ var sc=forcaSenha(pass.value); meter.style.width=(sc*20)+'%'; meter.style.background= sc<=2?'var(--critical)':(sc<=3?'var(--warning)':'var(--good)');
+    // regras da senha (as mesmas de senhaFraca) ficam marcadas com ✓ enquanto a pessoa digita
+    var v=pass.value, ok={len:v.length>=8, letra:/[A-Za-z]/.test(v), num:/\d/.test(v)};
+    Array.prototype.forEach.call(document.querySelectorAll('#senha-regras li'), function(li){ li.classList.toggle('ok', !!ok[li.getAttribute('data-r')]); }); };
+  // cadastro guiado: voltar/pular pergunta e atalhos do "Tudo pronto"
+  Array.prototype.forEach.call(f.querySelectorAll('[data-onb]'), function(b){ b.onclick=function(){
+    if(!ONB) return; authMsg('');
+    if(b.getAttribute('data-onb')==='voltar'){ ONB.passo=Math.max(0, ONB.passo-1); renderAuth(); } else avancarOnb(true); }; });
+  Array.prototype.forEach.call(f.querySelectorAll('[data-onb-fim]'), function(b){ b.onclick=function(){ finalizarOnboarding(b.getAttribute('data-onb-fim')); }; });
   Array.prototype.forEach.call(f.querySelectorAll('[data-view]'), function(b){ b.onclick=function(){ goView(b.getAttribute('data-view')); }; });
   var rs=document.getElementById('auth-resend'); if(rs){ updateResend(); rs.onclick=resendCode; }
   var sair=document.getElementById('auth-sair'); if(sair) sair.onclick=doLogout;
@@ -3694,7 +3753,8 @@ function wireAuth(){
   var code=document.getElementById('auth-code'); if(code) code.oninput=function(){ code.value=code.value.replace(/\D/g,''); };
   var id=document.getElementById('auth-id'), nome=document.getElementById('auth-cnpj');
   if(nome) wireCnpj('auth');
-  var first = nome || code || (id && !id.value ? id : (pass || id)); if(first) first.focus();
+  var onbCampo = f.querySelector('input[name="onb-op"]:checked') || f.querySelector('input[name="onb-op"]') || document.getElementById('onb-obra');
+  var first = onbCampo || nome || code || (id && !id.value ? id : (pass || id)); if(first) first.focus();
   f.onsubmit=function(e){ e.preventDefault(); submitAuth(); };
 }
 
@@ -3702,7 +3762,7 @@ function val(id){ var e=document.getElementById(id); return e ? (e.value||'') : 
 function checkNewPass(){
   var p=val('auth-pass'), p2=val('auth-pass2');
   var fraca=senhaFraca(p); if(fraca) return fraca;
-  if(p!==p2) return 'As senhas não conferem.';
+  if(document.getElementById('auth-pass2') && p!==p2) return 'As senhas não conferem.';   // o cadastro novo não pede confirmação (tem "Mostrar")
   return null;
 }
 function traduzErro(err){
@@ -3744,6 +3804,8 @@ async function resendCode(){
 
 async function submitAuth(){
   if(authView==='assinatura'){ return gerarLinkBloqueado(); }
+  if(authView==='perfil' && ONB){ authMsg(''); return avancarOnb(false); }
+  if(authView==='pronto' && ONB){ return finalizarOnboarding(''); }
   var btn=document.getElementById('auth-btn'); if(!btn) return;
   var v=authView, idEl=document.getElementById('auth-id'), email=val('auth-id').trim(), senha=val('auth-pass'), code=val('auth-code').trim(), erro;
   if(idEl && !idEl.readOnly){
@@ -3812,6 +3874,7 @@ async function afterLogin(user){
   try{ var d = await supabaseClient.rpc('eh_dono'); EH_DONO = !d.error && d.data===true; }catch(e){ EH_DONO=false; }
   if(!CTX && todos.length){ INATIVO_EM = todos[0].nome || ''; authView='inativo'; return renderAuth(); }
   var meta = user.user_metadata || {};
+  PERFIL = saneiaPerfil(meta.perfil_onboarding);   // respostas do cadastro guiado (plano sugerido)
   if(CTX && !meta.senha_definida){ authView='set-password'; return renderAuth(); }
   if(TERMOS_PUBLICADOS && meta.termos_versao !== TERMOS_VERSAO){ authView='aceite'; return renderAuth(); }
   if(!CTX){ authView='nova-construtora'; return renderAuth(); }
@@ -3831,6 +3894,137 @@ async function afterLogin(user){
   startApp();
 }
 
+/* ---------- cadastro guiado (teste grátis) ----------
+   Conta → código → CNPJ → 3 perguntas de perfil → primeira obra → "Tudo pronto".
+   Cada resposta muda algo: o plano sugerido na tela Assinatura, o atalho final e a obra já criada.
+   As respostas são opcionais e ficam só na conta da pessoa (user_metadata.perfil_onboarding). */
+var ONB_TOTAL = 8;
+var ONB = null;        // {passo, trabalho, obras, controle, obra:{nome, endereco, etapas}}
+var PERFIL = null;     // respostas salvas na conta (para sugerir o plano)
+var ONB_PERGUNTAS = [
+  {k:'trabalho', titulo:'Como você trabalha?', sub:'Com isso sugerimos o plano certo na hora de assinar.', ops:[
+    ['autonomo','Sou construtor ou engenheiro autônomo','Toco as minhas próprias obras, com pouca gente no escritório'],
+    ['pequena','Tenho uma construtora pequena','Escritório, mestre de obras e algumas obras ao mesmo tempo'],
+    ['maior','Tenho uma construtora com várias obras','Equipe maior e várias obras andando juntas']]},
+  {k:'obras', titulo:'Quantas obras você toca hoje?', sub:'Conte as que estão em andamento.', ops:[
+    ['1','1 obra',''], ['2-3','2 ou 3 obras',''], ['4-15','De 4 a 15 obras',''], ['16+','Mais de 15 obras','']]},
+  {k:'controle', titulo:'Como você controla o financeiro das obras hoje?', sub:'Assim mostramos o jeito mais rápido de começar.', ops:[
+    ['planilha','Em planilha (Excel, Google Planilhas)','No fim, mostramos como trazer a sua planilha'],
+    ['caderno','No caderno, no WhatsApp ou de cabeça',''],
+    ['sistema','Em outro sistema',''],
+    ['nada','Ainda não controlo','']]}
+];
+function onbRotulo(k, v){ var q=ONB_PERGUNTAS.filter(function(x){ return x.k===k; })[0]; var o=q && q.ops.filter(function(x){ return x[0]===v; })[0]; return o ? o[1] : ''; }
+function planoSugerido(p){
+  if(!p) return '';
+  if(p.obras==='16+' || p.trabalho==='maior') return 'completo';
+  if(p.trabalho==='pequena' || p.obras==='4-15') return 'intermediario';
+  if(p.trabalho==='autonomo' || p.obras==='1' || p.obras==='2-3') return 'basico';
+  return '';
+}
+// respostas vindas da conta: só valores conhecidos
+function saneiaPerfil(p){
+  if(!p || typeof p!=='object') return null;
+  var out={}; ONB_PERGUNTAS.forEach(function(q){ if(q.ops.some(function(o){ return o[0]===p[q.k]; })) out[q.k]=p[q.k]; });
+  out.plano_sugerido = planoSugerido(out);
+  return out;
+}
+function passoOnb(){
+  var v=authView;
+  if(v==='signup') return 1; if(v==='signup-code') return 2; if(v==='nova-construtora') return 3;
+  if(v==='perfil') return 4 + (ONB ? ONB.passo : 0); if(v==='pronto') return 8;
+  return 0;
+}
+function progressoOnbHtml(){
+  var n=passoOnb(); if(!n) return '';
+  return '<div class="onb-prog" role="progressbar" aria-valuemin="1" aria-valuemax="'+ONB_TOTAL+'" aria-valuenow="'+n+'" aria-label="Passo '+n+' de '+ONB_TOTAL+'"><i style="width:'+Math.round(n/ONB_TOTAL*100)+'%"></i></div>' +
+    '<p class="onb-passo">Passo '+n+' de '+ONB_TOTAL+'</p>';
+}
+// lado esquerdo do cadastro: primeiro o que o teste oferece; depois, o resumo do que a pessoa já respondeu
+function heroOnbHtml(){
+  var ok='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(authView==='signup' || authView==='signup-code'){
+    return '<div><h2>Teste grátis, <em>sem cartão.</em></h2>' +
+      '<ul class="onb-lista"><li>'+ok+'Todas as funções liberadas no teste</li><li>'+ok+'Painel da construtora e de cada obra</li><li>'+ok+'Você só paga se escolher um plano no fim do teste</li></ul></div>';
+  }
+  var itens=[];
+  if(AUTH_USER || authEmail) itens.push(esc(AUTH_USER||authEmail));
+  if(CTX && CTX.nome) itens.push(esc(CTX.nome));
+  if(ONB){ ['trabalho','obras','controle'].forEach(function(k){ if(ONB[k]) itens.push(esc(onbRotulo(k, ONB[k]))); });
+    if(ONB.obra && ONB.obra.nome) itens.push('Primeira obra: '+esc(ONB.obra.nome)); }
+  return '<div><h2>'+(authView==='pronto'?'Tudo <em>pronto.</em>':'Vamos deixar o painel <em>do seu jeito.</em>')+'</h2>' +
+    '<p>Respostas opcionais: servem só para configurar o painel e ficam na sua conta.</p>' +
+    (itens.length ? '<ul class="onb-lista onb-resumo">'+itens.map(function(t){ return '<li>'+ok+'<span>'+t+'</span></li>'; }).join('')+'</ul>' : '') + '</div>';
+}
+function perguntaOnbHtml(){
+  var p=ONB.passo;
+  if(p<ONB_PERGUNTAS.length){
+    var q=ONB_PERGUNTAS[p];
+    return '<fieldset class="onb-ops"><legend class="sr-only">'+esc(q.titulo)+'</legend>' + q.ops.map(function(o){
+      return '<label class="onb-op"><input type="radio" name="onb-op" value="'+esc(o[0])+'"'+(ONB[q.k]===o[0]?' checked':'')+'><span><b>'+esc(o[1])+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span></label>'; }).join('') + '</fieldset>';
+  }
+  var ob=ONB.obra||{etapas:true};
+  return '<div class="auth-field"><label for="onb-obra">Nome da obra ou do cliente</label><input id="onb-obra" maxlength="200" autocomplete="off" placeholder="Ex.: Casa do Sr. João — Jóquei" value="'+esc(ob.nome||'')+'"></div>' +
+    '<div class="auth-field"><label for="onb-end">Endereço <span class="opc">(opcional)</span></label><input id="onb-end" maxlength="300" autocomplete="off" value="'+esc(ob.endereco||'')+'"></div>' +
+    '<label class="auth-check"><input type="checkbox" id="onb-etapas"'+(ob.etapas!==false?' checked':'')+'><span>Criar as etapas padrão (fundação, estrutura, alvenaria, cobertura, instalações, revestimento e acabamento). Dá para ajustar depois.</span></label>';
+}
+function lerRespostaOnb(){
+  var p=ONB.passo;
+  if(p<ONB_PERGUNTAS.length){ var x=document.querySelector('input[name="onb-op"]:checked'); return x ? x.value : ''; }
+  return {nome:lim(val('onb-obra').trim(),200), endereco:lim(val('onb-end').trim(),300), etapas:marcado('onb-etapas')};
+}
+function avancarOnb(pular){
+  var p=ONB.passo;
+  if(p<ONB_PERGUNTAS.length){
+    var r = pular ? '' : lerRespostaOnb();
+    if(!pular && !r) return authMsg('Escolha uma opção ou clique em "Pular".');
+    ONB[ONB_PERGUNTAS[p].k] = r || null;
+    ONB.passo++; return renderAuth();
+  }
+  var ob = pular ? null : lerRespostaOnb();
+  if(!pular && ob && !ob.nome) return authMsg('Informe o nome da obra ou clique em "Pular".');
+  ONB.obra = ob;
+  salvarPerfilOnb();
+  authView='pronto'; renderAuth();
+}
+async function salvarPerfilOnb(){
+  var p={}; ONB_PERGUNTAS.forEach(function(q){ if(ONB[q.k]) p[q.k]=ONB[q.k]; });
+  PERFIL = saneiaPerfil(p);
+  try{ await supabaseClient.auth.updateUser({data:{perfil_onboarding:p}}); }catch(e){}   // se falhar, só perde a sugestão de plano
+}
+function prontoOnbHtml(){
+  var s=[], pl=planoSugerido(ONB);
+  if(ONB.obra && ONB.obra.nome) s.push('A obra <b>'+esc(ONB.obra.nome)+'</b> já vai estar cadastrada'+(ONB.obra.etapas?', com as etapas padrão':'')+'.');
+  else s.push('Você cadastra a primeira obra no botão <b>+ Cadastrar obra</b>, logo que o painel abrir.');
+  if(pl) s.push('Pelo que você respondeu, o plano <b>'+esc({basico:'Básico',intermediario:'Intermediário',completo:'Completo'}[pl])+'</b> deve servir. Você escolhe na tela <b>Assinatura</b> quando quiser assinar; no teste, tudo fica liberado.');
+  var atalhos='';
+  if(ONB.obra && ONB.obra.nome){
+    if(ONB.controle==='planilha') atalhos+='<button type="button" class="onb-atalho" data-onb-fim="importar"><b>Importar a sua planilha</b><small>Traga os lançamentos que você já tem</small></button>';
+    atalhos+='<button type="button" class="onb-atalho" data-onb-fim="despesa"><b>Lançar a primeira despesa</b><small>Valor, fornecedor e data de um gasto da obra</small></button>';
+  }
+  if(ONB.trabalho!=='autonomo') atalhos+='<button type="button" class="onb-atalho" data-onb-fim="equipe"><b>Convidar a equipe</b><small>Mestre de obras, financeiro ou sócios</small></button>';
+  return '<ul class="onb-pronto">'+s.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul>' +
+    (atalhos ? '<p class="onb-atalhos-tit">Por onde quer começar?</p><div class="onb-atalhos">'+atalhos+'</div>' : '');
+}
+// entra no painel depois do "Tudo pronto": cria a obra (se informada) e abre o atalho escolhido
+function finalizarOnboarding(acao){
+  var r=ONB||{}, o=null;
+  if(r.obra && r.obra.nome){
+    o={id:uid('obra'), nomeDono:r.obra.nome, endereco:r.obra.endereco||'', contato:'', dataInicio:'', valorVenda:0,
+      corretor:{percentual:0, executado:0}, lote:{orcado:0, pagamentos:[]}, maoDeObra:{orcado:0}, quentinha:{orcado:0},
+      ledger:[], materiais:[], equipe:[], quinzenas:[], drive:[], contas:[], etapas:[]};
+    if(r.obra.etapas) ETAPAS_PADRAO.forEach(function(p){ o.etapas.push({id:uid('etp'), nome:p[0], peso:p[1], inicioPrev:'', fimPrev:'', inicioReal:'', fimReal:'', pct:0, obs:''}); });
+    STATE.obras.push(o); STATE.selectedObraId=o.id;
+  }
+  STATE.activeTab = o ? (acao==='importar' ? 'lancamentos' : 'visao') : 'empresa';
+  ONB=null; appStarted=true; tocarAtividade();
+  render(); if(o) schedulePersist(); carregarPlano();
+  toast('Pronto! Seu teste grátis começou.');
+  if(acao==='despesa' && o) openRapido('despesa');
+  else if(acao==='importar' && o){ var bi=document.querySelector('[data-action="import-lancamentos"]'); if(bi) bi.click(); }
+  else if(acao==='equipe') openUsuarios();
+}
+
 async function criarConstrutora(sel){
   // guarda na conta a declaração de que a pessoa representa a empresa (prova em caso de cadastro indevido de CNPJ)
   var dc = await supabaseClient.auth.updateUser({data:{cnpj_declaracao:{cnpj:sel.cnpj, em:new Date().toISOString(), texto_versao:TERMOS_VERSAO}}});
@@ -3842,10 +4036,11 @@ async function criarConstrutora(sel){
     var x = (m.data||[]).filter(function(y){ return y.construtora_id===r.data; })[0];
     if(x) CTX.situacao = String(x.assinatura_situacao||''); }catch(e){}
   STATE = estadoVazio();
-  appStarted = true; tocarAtividade();
-  try{ render(); }catch(e){}
   await doPersist();
-  toast('Construtora criada. Agora cadastre a primeira obra.');
+  // segue para as perguntas do cadastro guiado; o painel abre no "Tudo pronto"
+  ONB = {passo:0, trabalho:null, obras:null, controle:null, obra:null};
+  tocarAtividade();
+  authView='perfil'; renderAuth();
 }
 
 function startApp(){
@@ -3871,7 +4066,7 @@ async function doLogout(){
   if(supabaseReady){ try{ await supabaseClient.auth.signOut(); }catch(e){} }
   limparRastrosAntigos();
   authEmail = AUTH_USER || ''; AUTH_USER=null; CTX=null; authView='login';
-  STATE = estadoVazio(); closeUsuarios(); closePerfil(); fecharDlg('dlg-assin'); fecharDlg('dlg-dono'); EH_DONO=false; ASSIN_BLOQ=null;
+  STATE = estadoVazio(); closeUsuarios(); closePerfil(); fecharDlg('dlg-assin'); fecharDlg('dlg-dono'); EH_DONO=false; ASSIN_BLOQ=null; ONB=null; PERFIL=null;
   renderAuth();
 }
 
@@ -4199,7 +4394,9 @@ function campoPlanoBloq(){
   var pl=(ASSIN_BLOQ&&ASSIN_BLOQ.planos)||[]; if(!pl.length) return '';
   var u=ASSIN_BLOQ.uso||{}, nUs=+u.usuarios||0, nOb=+u.obras||0;
   function cabe(p){ return nUs<=p.max_usuarios && (p.max_obras==null || nOb<=p.max_obras); }
-  var esc0 = pl.some(function(p){ return p.codigo===ASSIN_BLOQ.plano && cabe(p); }) ? ASSIN_BLOQ.plano : ((pl.filter(cabe)[0]||{}).codigo||'');
+  var sug = PERFIL && PERFIL.plano_sugerido;
+  var esc0 = pl.some(function(p){ return p.codigo===ASSIN_BLOQ.plano && cabe(p); }) ? ASSIN_BLOQ.plano :
+    ((pl.filter(function(p){ return p.codigo===sug && cabe(p); })[0] || pl.filter(cabe)[0] || {}).codigo||'');
   return '<div class="auth-field"><label for="auth-plano">Plano</label><select id="auth-plano">' + pl.map(function(p){
       return '<option value="'+esc(p.codigo)+'"'+(p.codigo===esc0?' selected':'')+(cabe(p)?'':' disabled')+'>'+esc(p.nome)+' — '+esc(fmtBRL(+p.valor||0))+'/mês ('+(p.max_usuarios===1?'1 usuário':'até '+p.max_usuarios+' usuários')+', '+(p.max_obras==null?'obras sem limite':'até '+p.max_obras+' obras')+')'+(cabe(p)?'':' — não cabe')+'</option>'; }).join('') +
     '</select></div><p class="assin-nota">Hoje a construtora tem '+nUs+' usuário'+(nUs===1?'':'s')+' e '+nOb+' obra'+(nOb===1?'':'s')+'.</p>';
@@ -4251,13 +4448,16 @@ function renderAssinatura(a){
   var planos = a.planos||[], uso = a.uso||{}, nUs=+uso.usuarios||0, nOb=+uso.obras||0;
   function cabe(p){ return nUs<=p.max_usuarios && (p.max_obras==null || nOb<=p.max_obras); }
   var mostraPlanos = planos.length && !agendado && s!=='liberada' && !(s==='cancelada' && a.cancelada_pelo_dono);
-  var escolhido = a.plano && planos.some(function(p){ return p.codigo===a.plano; }) ? a.plano : ((planos.filter(cabe)[0]||planos[0]||{}).codigo||'');
+  // sem plano ainda: começa marcado o plano sugerido pelas respostas do cadastro (se couber), senão o menor que cabe
+  var sugerido = (!a.plano && PERFIL && PERFIL.plano_sugerido) || '';
+  var escolhido = a.plano && planos.some(function(p){ return p.codigo===a.plano; }) ? a.plano :
+    ((planos.filter(function(p){ return p.codigo===sugerido && cabe(p); })[0] || planos.filter(cabe)[0] || planos[0] || {}).codigo||'');
   function limitesTxt(p){ return (p.max_usuarios===1?'1 usuário':'até '+p.max_usuarios+' usuários')+' · '+(p.max_obras==null?'obras sem limite':'até '+p.max_obras+' obras'); }
   var blocoPlanos = mostraPlanos ? '<fieldset class="assin-planos"><legend>Plano</legend>' +
     '<p class="assin-nota" style="margin:0 0 8px">Hoje a construtora tem <b>'+nUs+' usuário'+(nUs===1?'':'s')+'</b> (contando convites) e <b>'+nOb+' obra'+(nOb===1?'':'s')+'</b>.'+(s==='teste'?' No teste grátis você usa tudo do plano Completo; escolha o plano que vai assinar.':'')+'</p>' +
     '<div class="assin-planos-lista">' + planos.map(function(p){ var ok=cabe(p);
       return '<label class="assin-plano'+(ok?'':' nao-cabe')+'"><input type="radio" name="assin-plano" value="'+esc(p.codigo)+'"'+(p.codigo===escolhido?' checked':'')+(ok?'':' disabled')+'>' +
-        '<span class="ap-nome">'+esc(p.nome)+(p.codigo===a.plano?' <span class="badge badge-good">plano atual</span>':'')+'</span>' +
+        '<span class="ap-nome">'+esc(p.nome)+(p.codigo===a.plano?' <span class="badge badge-good">plano atual</span>':(p.codigo===sugerido?' <span class="badge badge-warn">sugerido para você</span>':''))+'</span>' +
         '<span class="ap-valor">'+esc(fmtBRL(+p.valor||0))+'<small> / mês</small></span>' +
         '<span class="ap-lim">'+esc(limitesTxt(p))+'</span>' +
         (ok?'':'<span class="ap-aviso">Não cabe: a construtora usa mais do que este plano permite.</span>') + '</label>'; }).join('') +
