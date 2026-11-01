@@ -1,0 +1,80 @@
+/* Painel de Obras — estilo das páginas legais (Termos, Privacidade, Reembolso)
+   Fontes hospedadas no próprio site (SIL OFL 1.1, ver fonts/OFL-*.txt). Contraste conferido (WCAG AA). */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:500 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/public-sans.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+:root{
+  color-scheme:light;
+  --paper:#f6f5f1; --surface:#ffffff; --line:rgba(20,24,28,.12);
+  --ink:#14181c; --ink-2:#4f575d; --ink-3:#686f75;
+  --navy-deep:#102338; --orange:#c84b16; --orange-text:#a63d12; --orange-soft:#fce3d4;
+  --display:'Archivo',ui-sans-serif,system-ui,sans-serif;
+  --body:'Public Sans',ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --paper:#0f1316; --surface:#181d21; --line:rgba(255,255,255,.10);
+    --ink:#f3f4f2; --ink-2:#c0c3bd; --ink-3:#a3aaae;
+    --navy-deep:#0b1928; --orange-text:#f08a5d; --orange-soft:#3a2416;
+  }
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:84px;}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+a{color:var(--orange-text);font-weight:600;}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px;}
+.pular{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#14181c;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none;}
+.pular:focus{top:12px;}
+
+.topo{position:sticky;top:0;z-index:50;background:var(--navy-deep);}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:var(--display);font-weight:800;font-size:17px;}
+.marca-ic{width:34px;height:34px;border-radius:9px;background:#eb6834;display:grid;place-items:center;}
+.marca-ic svg{width:24px;height:24px;}
+.topo nav a{color:#eef3f8;font-weight:600;font-size:14.5px;text-decoration:none;border:1.5px solid rgba(255,255,255,.38);border-radius:10px;padding:8px 14px;}
+.topo nav a:hover{background:#fff;color:var(--navy-deep);}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 20px;}
+main{padding:48px 0 72px;}
+main:focus{outline:none;}
+.cabeca h1{font-family:var(--display);font-size:clamp(30px,4.6vw,44px);line-height:1.08;font-weight:850;margin:0;letter-spacing:-0.015em;}
+.cabeca .vigencia{margin:12px 0 0;color:var(--ink-2);font-size:14.5px;}
+.resumo{margin:28px 0 8px;background:var(--orange-soft);border-radius:14px;padding:18px 20px;}
+.resumo h2{margin:0 0 6px;font-size:17px;}
+.resumo ul{margin:0;padding-left:20px;}
+.indice{margin:28px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;}
+.indice h2{margin:0 0 6px;font-size:16px;}
+.indice ol{margin:0;padding-left:22px;columns:2;column-gap:28px;}
+@media (max-width:640px){ .indice ol{columns:1;} }
+article h2{font-family:var(--display);font-size:22px;line-height:1.25;font-weight:800;margin:40px 0 10px;}
+article h3{font-size:17px;margin:22px 0 6px;}
+article p,article li{color:var(--ink);}
+article ul,article ol{padding-left:22px;}
+article li{margin:4px 0;}
+.tabela{width:100%;overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
+.tabela:focus-visible{outline-offset:2px;}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line);}
+th{font-weight:700;background:var(--paper);}
+tr:last-child td{border-bottom:none;}
+/* no celular, cada linha da tabela vira um bloco (sem rolagem para o lado) */
+@media (max-width:640px){
+  table{min-width:0;}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  tr{display:block;border-bottom:1px solid var(--line);padding:10px 0;}
+  tr:last-child{border-bottom:none;}
+  td{display:block;border:none;padding:2px 16px;}
+  td:first-child{font-weight:600;}
+  td[data-rotulo]{color:var(--ink-2);font-size:14.5px;}
+  td[data-rotulo]::before{content:attr(data-rotulo) ": ";font-weight:700;color:var(--ink);}
+}
+.nota{color:var(--ink-2);font-size:14.5px;}
+.empresa{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:15px;}
+.empresa h2{margin-top:0;font-size:18px;}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink-3);font-size:14px;}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;}
+footer a{color:var(--ink-2);}

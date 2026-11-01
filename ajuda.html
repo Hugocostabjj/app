@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Central de Ajuda · Painel de Obras</title>
+<meta name="description" content="Como usar o Painel de Obras passo a passo e como resolver os problemas mais comuns.">
+<meta name="theme-color" content="#102338">
+<link rel="icon" href="icon-192.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="legal.css?v=2026-10-22">
+<style>
+/* complementos da Central de Ajuda (o resto vem de legal.css) */
+.busca{position:sticky;top:64px;z-index:40;background:var(--paper);padding:14px 0 12px;margin:20px 0 6px;border-bottom:1px solid var(--line);}
+.busca label{display:block;font-weight:700;margin-bottom:6px;}
+.busca input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);}
+.busca input:focus{outline:3px solid var(--orange);outline-offset:1px;border-color:transparent;}
+.busca .contagem{margin:8px 0 0;font-size:14px;color:var(--ink-2);min-height:1.4em;}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:22px 0 10px;padding:0;list-style:none;}
+.temas a{display:block;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:700;}
+.temas a span{display:block;font-weight:400;font-size:14px;color:var(--ink-2);margin-top:2px;}
+.temas a:hover{border-color:var(--orange-text);}
+section.tema{margin-top:34px;}
+section.tema > h2{font-family:var(--display);font-size:24px;font-weight:850;margin:0 0 10px;}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:8px 0;}
+details > summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:flex-start;}
+details > summary::-webkit-details-marker{display:none;}
+details > summary::before{content:"+";flex-shrink:0;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--orange-soft);color:var(--orange-text);font-weight:800;line-height:1;}
+details[open] > summary::before{content:"−";}
+details > div{padding:0 18px 14px 48px;}
+details > div > :first-child{margin-top:0;}
+details p, details li{color:var(--ink);}
+.msg{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;}
+.atencao{border-left:4px solid var(--orange);background:var(--orange-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;}
+kbd{font:inherit;font-weight:700;background:var(--paper);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;}
+.oculto{display:none !important;}
+.sem-resultado{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:16px;}
+html{scroll-padding-top:230px;}   /* a busca fica fixa no topo: as perguntas abertas por link não ficam escondidas atrás dela */
+@media (max-width:640px){ details > div{padding:0 14px 12px 16px;} .busca{position:static;} html{scroll-padding-top:80px;} }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="index.html"><span class="marca-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="12.5" y="47.5" width="39" height="2.6" rx="1.3" fill="#fff"/><rect x="18.75" y="23.75" width="16.25" height="23.9" rx="1.2" fill="#fff"/><rect x="36.9" y="32.5" width="8.75" height="15.1" rx="1.2" fill="#fff"/><rect x="40" y="13.75" width="1.75" height="18.8" fill="#102338"/><rect x="26.25" y="13.75" width="23.75" height="1.75" fill="#102338"/></svg></span>Painel de Obras</a>
+    <nav aria-label="Acesso"><a href="painel-de-obras.html">Abrir o painel</a></nav>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+<div class="wrap">
+  <div class="cabeca">
+    <h1>Central de Ajuda</h1>
+    <p class="vigencia">Tudo o que você precisa para usar o Painel de Obras sozinho: como fazer cada coisa e como resolver cada problema.</p>
+  </div>
+
+  <div class="busca" role="search">
+    <label for="q">O que você procura?</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Ex.: quinzena, esqueci a senha, cancelar, planilha, sem conexão">
+    <p class="contagem" id="contagem" aria-live="polite"></p>
+  </div>
+  <p class="sem-resultado oculto" id="sem-resultado">Nenhum resultado. Tente outra palavra (por exemplo: <b>conta</b>, <b>pagar</b>, <b>senha</b>, <b>funcionário</b>) ou veja os temas abaixo.</p>
+
+  <nav aria-label="Temas da ajuda">
+    <ul class="temas" id="temas">
+      <li><a href="#comecar">Primeiros passos<span>Conta, CNPJ e 1ª obra</span></a></li>
+      <li><a href="#entrar">Entrar e senha<span>Login, código e senha</span></a></li>
+      <li><a href="#topo">O topo do painel<span>Obras, salvamento, tema</span></a></li>
+      <li><a href="#visao">Visão geral<span>Indicadores e lançamento rápido</span></a></li>
+      <li><a href="#etapas">Etapas da obra<span>Cronograma e % concluído</span></a></li>
+      <li><a href="#lancamentos">Lançamentos<span>Extrato, planilha, exportar</span></a></li>
+      <li><a href="#contas">Contas a pagar e receber<span>Vencimentos e baixas</span></a></li>
+      <li><a href="#calendario">Calendário<span>Contas por dia, de todas as obras</span></a></li>
+      <li><a href="#maodeobra">Mão de obra e quentinhas<span>Equipe e quinzenas</span></a></li>
+      <li><a href="#materiais">Materiais<span>Previsto x comprado</span></a></li>
+      <li><a href="#arquivos">Arquivos<span>Projetos e links</span></a></li>
+      <li><a href="#empresa">Painel da construtora<span>Quadros das obras, totais e fluxo de caixa</span></a></li>
+      <li><a href="#relatorios">Relatórios<span>Fornecedores e funcionários</span></a></li>
+      <li><a href="#usuarios">Usuários e permissões<span>Convidar a equipe</span></a></li>
+      <li><a href="#assinatura">Assinatura e pagamento<span>Pagar, cancelar, reembolso</span></a></li>
+      <li><a href="#celular">No celular<span>Instalar como app</span></a></li>
+      <li><a href="#dados">Seus dados<span>Exportar e privacidade</span></a></li>
+      <li><a href="#problemas">Deu problema?<span>Mensagens e soluções</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="comecar" aria-labelledby="t-comecar">
+    <h2 id="t-comecar">Primeiros passos</h2>
+
+    <details id="criar-conta"><summary>Como criar a conta da construtora</summary><div>
+      <ol>
+        <li>Abra o painel e clique em <b>Criar conta de administrador</b>.</li>
+        <li>Informe o e-mail e crie uma senha com <b>pelo menos 8 caracteres, com letras e números</b>. Repita a senha em <b>Confirmar senha</b>.</li>
+        <li>Marque a caixa <b>Li e aceito os Termos de Uso…</b> e clique em <b>Criar conta e enviar código</b>.</li>
+        <li>Abra o seu e-mail, copie o código e digite na tela <b>Confirme seu e-mail</b>. Clique em <b>Confirmar e continuar</b>.</li>
+      </ol>
+      <p>Quem cria a conta vira o <b>administrador</b> da construtora. Se você foi <b>convidado</b> por uma construtora, não crie conta: veja <a href="#convite-recebido">Recebi um convite</a>.</p>
+    </div></details>
+
+    <details id="cadastrar-cnpj"><summary>Como cadastrar a construtora pelo CNPJ</summary><div>
+      <ol>
+        <li>Depois de confirmar o e-mail, aparece a tela <b>Cadastre sua construtora</b>.</li>
+        <li>Digite os 14 números do CNPJ. A consulta começa sozinha (ou clique em <b>Buscar dados</b>) e mostra razão social, endereço, situação e atividade, tirados da base pública da Receita Federal.</li>
+        <li>Confira os dados e marque a declaração <b>Declaro que sou sócio, administrador ou pessoa autorizada…</b>.</li>
+        <li>Clique em <b>Criar construtora e entrar</b>. Pronto: o teste grátis começa na hora.</li>
+      </ol>
+      <p>Se o CNPJ ainda não aparecer na base pública (CNPJs abertos há menos de um mês podem demorar) ou a consulta falhar, o painel abre campos para você digitar a <b>razão social</b> (obrigatória), o nome fantasia, o município e a UF, como estão no cartão CNPJ.</p>
+      <p class="atencao">O CNPJ <b>não pode ser trocado</b> depois de gravado. CNPJs com situação <b>baixada</b> ou <b>nula</b> na Receita não podem ser cadastrados. Cada conta pode criar até <b>3 construtoras</b>.</p>
+    </div></details>
+
+    <details id="primeira-obra"><summary>Como cadastrar a primeira obra</summary><div>
+      <ol>
+        <li>Clique em <b>+ Cadastrar obra</b> (ou em <b>+ Nova obra</b>, no topo).</li>
+        <li>Só o <b>Nome do dono</b> é obrigatório: é o nome que identifica a obra em todo o painel.</li>
+        <li>Os outros campos são opcionais, mas deixam a Visão geral muito mais útil:
+          <ul>
+            <li><b>Valor de venda (R$)</b>: base do lucro projetado e do “% recebido”.</li>
+            <li><b>Valor do lote orçado</b>, <b>Mão de obra orçada</b> e <b>Orçamento de quentinha</b>: o quanto você prevê gastar em cada uma.</li>
+            <li><b>Corretor — % sobre a venda</b>: a comissão prevista é essa % vezes o valor de venda.</li>
+            <li>Endereço, contato (telefone/e-mail) e data de início.</li>
+          </ul>
+        </li>
+        <li>Clique em <b>Cadastrar obra</b>. Para mudar depois, use <b>Editar cadastro</b>, no cabeçalho da obra.</li>
+      </ol>
+      <p>O orçamento de <b>Materiais</b> não fica no cadastro: ele é a soma dos itens da aba <a href="#materiais">Materiais</a>.</p>
+    </div></details>
+
+    <details id="convite-recebido"><summary>Recebi um convite: como entro?</summary><div>
+      <ol>
+        <li>Abra o e-mail do convite (assunto “Você foi convidado para o Painel de Obras”) e clique no botão de acesso.</li>
+        <li>No primeiro acesso aparece <b>Bem-vindo! Crie sua senha</b>. Crie a senha, marque o aceite dos termos e clique em <b>Salvar senha e entrar</b>.</li>
+        <li>Nas próximas vezes, entre normalmente com e-mail e senha.</li>
+      </ol>
+      <p>Se você <b>já tem conta</b> no Painel de Obras com o mesmo e-mail, é só entrar com sua senha: o convite é ligado à sua conta automaticamente. O link do e-mail vale por pouco tempo; se expirar, peça ao administrador para clicar em <b>Reenviar</b>.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="entrar" aria-labelledby="t-entrar">
+    <h2 id="t-entrar">Entrar e senha</h2>
+
+    <details id="esqueci-senha"><summary>Esqueci a senha</summary><div>
+      <ol>
+        <li>Na tela de entrada, clique em <b>Esqueci a senha</b>.</li>
+        <li>Informe o e-mail cadastrado e clique em <b>Enviar código</b>.</li>
+        <li>Digite o código recebido, crie a nova senha (8 caracteres ou mais, com letras e números), repita e clique em <b>Salvar nova senha e entrar</b>.</li>
+      </ol>
+      <p>A nova senha precisa ser diferente da anterior. Senhas que já vazaram na internet são recusadas.</p>
+    </div></details>
+
+    <details id="codigo"><summary>O código não chegou</summary><div>
+      <ul>
+        <li>Confira a caixa de <b>spam</b> e as abas Promoções/Atualizações do e-mail.</li>
+        <li>Espere 1 a 2 minutos. Depois de 60 segundos, o botão <b>Reenviar código</b> fica disponível.</li>
+        <li>Confira se o e-mail foi digitado certo. Se estiver errado, clique em <b>Voltar</b> e comece de novo.</li>
+        <li>Se aparecer <span class="msg">Muitas tentativas. Aguarde um minuto e tente de novo.</span>, espere um pouco antes de pedir outro código.</li>
+      </ul>
+    </div></details>
+
+    <details id="inatividade"><summary>Fui desconectado sozinho</summary><div>
+      <p>Por segurança, o painel encerra a sessão depois de <b>60 minutos sem uso</b> (sem clique, tecla, toque ou rolagem) e mostra <span class="msg">Sessão encerrada por inatividade. Entre novamente.</span>. É só entrar de novo: tudo o que estava com <b>Sincronizado</b> no topo já foi salvo.</p>
+    </div></details>
+
+    <details id="aceite"><summary>Apareceu a tela “Termos de Uso e Privacidade”</summary><div>
+      <p>Ela aparece no primeiro acesso e sempre que os Termos, a Política de Privacidade ou a Política de Reembolso mudam. Leia os documentos pelos links, marque a caixa e clique em <b>Aceitar e continuar</b>. Sem o aceite não é possível usar o painel.</p>
+    </div></details>
+
+    <details id="varias-construtoras"><summary>Participo de mais de uma construtora</summary><div>
+      <p>Hoje o painel abre automaticamente a <b>primeira construtora em que o seu acesso está ativo e com a assinatura em dia</b>. Ainda não há um botão para trocar de construtora na tela. Se precisar usar as duas com frequência, o mais simples é usar um e-mail diferente para cada uma.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="topo" aria-labelledby="t-topo">
+    <h2 id="t-topo">O topo do painel</h2>
+
+    <details id="trocar-obra"><summary>Como trocar de obra</summary><div>
+      <p>Ao entrar, o painel abre no <b>Painel da construtora</b>, com um quadrado para cada obra: clique no quadrado para abrir a obra. Você também pode usar a caixa com o nome da obra, no topo. Ao trocar, o painel vai para a <b>Visão geral</b> da obra escolhida.</p>
+      <p>Para voltar à visão da empresa inteira, clique em <b>← Painel da construtora</b> (acima do nome da obra) ou escolha <b>Painel da construtora</b> na caixa do topo.</p>
+    </div></details>
+
+    <details id="salvamento"><summary>O que significam “Salvando…”, “Sincronizado” e “Sem conexão”</summary><div>
+      <p>O painel salva sozinho, menos de 1 segundo depois de cada alteração. Não existe botão “salvar”.</p>
+      <ul>
+        <li><b>Salvando…</b> (bolinha amarela): a alteração está indo para a nuvem.</li>
+        <li><b>Sincronizado</b> (bolinha verde): tudo salvo.</li>
+        <li><b>Sem conexão</b> (bolinha cinza): a última alteração <b>não</b> foi salva. Veja <a href="#sem-conexao">Apareceu “Sem conexão”</a>.</li>
+        <li><b>Somente visualização</b>: seu acesso é só para ver. Nada é alterado.</li>
+      </ul>
+    </div></details>
+
+    <details id="tema-escuro"><summary>Modo escuro e modo claro</summary><div>
+      <p>O botão redondo do topo alterna entre <b>automático</b> (segue o celular/computador), <b>escuro</b> e <b>claro</b>. A escolha vale só para aquele aparelho e navegador.</p>
+    </div></details>
+
+    <details id="botoes-topo"><summary>Para que servem os botões do topo</summary><div>
+      <ul>
+        <li><b>+ Nova obra</b>: cadastra outra obra.</li>
+        <li><b>Construtora</b>: mostra os dados do CNPJ. O administrador pode atualizar os dados da Receita.</li>
+        <li><b>Histórico</b> (só administrador): volta os dados para uma versão anterior. Veja <a href="#restaurar-versao">Voltar para uma versão anterior</a>.</li>
+        <li><b>Assinatura</b> (só administrador): situação, faturas, pagamento e cancelamento.</li>
+        <li><b>Usuários</b> (só administrador): convidar e gerenciar a equipe.</li>
+        <li><b>Ajuda</b>: abre esta página.</li>
+        <li><b>Sair</b>: encerra a sessão neste aparelho.</li>
+      </ul>
+      <p>No celular, esses botões ficam guardados no botão <b>☰ Menu</b>, no canto do topo. Toque nele para abrir e em <b>✕ Fechar</b> para esconder.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="visao" aria-labelledby="t-visao">
+    <h2 id="t-visao">Visão geral</h2>
+
+    <details id="indicadores"><summary>Como são calculados os números do topo</summary><div>
+      <ul>
+        <li><b>Valor de venda</b>: o valor informado no cadastro da obra.</li>
+        <li><b>Recebido</b>: soma das <b>receitas</b> lançadas no extrato (aba Lançamentos), com a % do valor de venda.</li>
+        <li><b>Despesas totais</b>: soma das <b>despesas</b> lançadas no extrato, de todas as categorias.</li>
+        <li><b>Saldo em caixa</b>: recebido menos despesas (verde se positivo, vermelho se negativo).</li>
+        <li><b>Lucro projetado</b>: valor de venda menos o <b>custo previsto</b>. Para cada categoria (lote, materiais, mão de obra, quentinha e corretor), o custo previsto é o <b>maior</b> entre o orçado e o que já foi gasto. Assim, se uma categoria estourar o orçamento, o lucro projetado já cai, e o cartão mostra quanto ficou acima do orçado.</li>
+      </ul>
+    </div></details>
+
+    <details id="progresso"><summary>Como funciona o “Progresso por categoria”</summary><div>
+      <p>Para cada categoria aparecem o valor <b>executado</b>, o que falta (<b>A pagar</b> = orçado − executado) e o <b>orçado</b>. A barra mostra quanto do orçado já foi executado. Passou de 100%, aparece <b>acima do orçado</b>; sem orçamento, aparece <b>sem orçamento definido</b>.</p>
+      <p>De onde vem o executado de cada categoria:</p>
+      <ul>
+        <li><b>Lote</b>: despesas do extrato com categoria <b>Lote</b>.</li>
+        <li><b>Materiais da obra</b>: despesas do extrato com categoria <b>Materiais</b>. O orçado é a soma dos itens da aba Materiais.</li>
+        <li><b>Mão de obra</b> e <b>Quentinha</b>: somente as <b>quinzenas marcadas como “Paga”</b> (aba Mão de obra &amp; quentinhas).</li>
+        <li><b>Corretor</b>: despesas do extrato com categoria <b>Corretor</b>. O orçado é a % do cadastro vezes o valor de venda.</li>
+      </ul>
+      <p class="atencao">Para o pagamento da equipe entrar em “Despesas totais” e no “Saldo em caixa”, ele precisa estar no extrato. Ao marcar uma quinzena como <b>Paga</b>, escolha <b>Marcar e lançar no extrato</b> (veja <a href="#quinzena-paga">Marcar a quinzena como paga</a>). O mesmo vale para materiais: ao registrar a compra, deixe marcado <b>Lançar esta despesa no extrato</b>.</p>
+    </div></details>
+
+    <details id="lancamento-rapido"><summary>Lançamento rápido (Lançar despesa / Lançar receita / botão “+ Lançar”)</summary><div>
+      <ol>
+        <li>Clique em <b>Lançar despesa</b> ou <b>Lançar receita</b> (na Visão geral), ou no botão laranja <b>+ Lançar</b>, no canto da tela.</li>
+        <li>Digite o <b>valor</b> e a <b>descrição</b> (o painel sugere descrições já usadas).</li>
+        <li>Na despesa, escolha a <b>categoria</b>: Materiais, Mão de obra, Quentinha, Lote ou Corretor.</li>
+        <li>Informe a data e o fornecedor (ou, na receita, quem pagou). Se houver mais de uma obra, escolha a obra.</li>
+        <li><b>Já foi pago</b> (ligado): entra direto no extrato. <b>Desligado</b>: vira uma conta a pagar (ou a receber) com o vencimento informado.</li>
+        <li>Clique em <b>Lançar</b>, ou em <b>Lançar e fazer outro</b> para continuar lançando.</li>
+      </ol>
+    </div></details>
+
+    <details id="recorrencia"><summary>Lançamentos e contas que se repetem todo mês (parcelas, aluguel…)</summary><div>
+      <p>Marque <b>Repetir todo mês</b> no lançamento rápido, no novo lançamento ou na nova conta:</p>
+      <ul>
+        <li>Escolha <b>Todo dia</b> (1 a 31) e <b>durante quantos meses</b> (2 a 120). Em meses mais curtos, usa o último dia do mês.</li>
+        <li>Marque <b>Numerar como parcelas</b> para aparecer “1/12, 2/12…” na descrição.</li>
+        <li>O painel mostra um resumo antes de você confirmar. Quando <b>Já foi pago</b> está ligado, as datas que já passaram entram no extrato como pagas e as futuras viram contas a pagar.</li>
+      </ul>
+      <p>Para apagar uma série inteira, veja <a href="#excluir-conta">Excluir uma conta</a>.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="etapas" aria-labelledby="t-etapas">
+    <h2 id="t-etapas">Etapas da obra (cronograma)</h2>
+
+    <details id="criar-etapas"><summary>Cadastrar as etapas da obra</summary><div>
+      <ol>
+        <li>Abra a aba <b>Etapas</b>.</li>
+        <li>Clique em <b>Usar etapas padrão</b> para criar Fundação, Estrutura, Alvenaria, Cobertura, Instalações (elétrica e hidráulica), Revestimento e Acabamento, ou em <b>+ Nova etapa</b> para criar as suas.</li>
+        <li>No lápis (✎) de cada etapa, informe o <b>peso</b> (quanto ela representa da obra inteira, em %), as datas de <b>início e fim previstas</b> e, se quiser, uma observação.</li>
+      </ol>
+      <p>As etapas padrão vêm com pesos sugeridos (10%, 20%, 15%, 10%, 15%, 15% e 15%). Ajuste para a realidade da sua obra: o ideal é que a soma dos pesos dê 100%. Use as setas ↑ e ↓ para mudar a ordem. O <b>×</b> exclui a etapa (pede confirmação; os lançamentos ligados a ela ficam sem etapa, mas não são apagados).</p>
+    </div></details>
+
+    <details id="atualizar-etapa"><summary>Atualizar o quanto cada etapa está pronta</summary><div>
+      <p>Na tabela de etapas, escolha o percentual na coluna <b>Concluído</b> (0% a 100%, de 10 em 10). Para um número exato (ex.: 35%), use o lápis ✎.</p>
+      <p>O painel preenche sozinho as datas reais: o <b>início real</b> quando a etapa passa de 0%, e o <b>fim real</b> quando chega a 100%. Você pode corrigir essas datas no lápis.</p>
+      <p>Situações: <b>Não iniciada</b>, <b>Em andamento</b>, <b>Atrasada</b> (passou do fim previsto, ou está bem atrás do que deveria estar pronto hoje), <b>Início atrasado</b>, <b>Concluída</b> e <b>Concluída com atraso</b>.</p>
+    </div></details>
+
+    <details id="avanco-fisico"><summary>Avanço físico, previsto para hoje e gasto do custo previsto</summary><div>
+      <ul>
+        <li><b>Avanço físico</b>: média do % concluído das etapas, pesada pelo peso de cada uma.</li>
+        <li><b>Previsto para hoje</b>: quanto a obra já deveria estar pronta hoje, pelas datas previstas de cada etapa.</li>
+        <li><b>Gasto do custo previsto</b>: quanto já foi gasto (despesas do extrato) em relação ao custo previsto da obra.</li>
+      </ul>
+      <p>Se a obra estiver mais de 10 pontos atrás do previsto, ou se o gasto estiver mais de 10 pontos à frente do avanço físico, aparece um aviso. Esses números também aparecem na <b>Visão geral</b>, no quadro <b>Andamento da obra</b>.</p>
+    </div></details>
+
+    <details id="cronograma"><summary>Como ler o cronograma</summary><div>
+      <p>Cada etapa com datas previstas aparece como uma barra entre o início e o fim previstos. A parte preenchida da barra é o % concluído. A barra fica verde quando a etapa está concluída e vermelha quando está atrasada. O traço laranja embaixo mostra o período realizado, e a linha tracejada marca o dia de hoje.</p>
+    </div></details>
+
+    <details id="custo-etapa"><summary>Custo por etapa</summary><div>
+      <p>Ao lançar ou editar um lançamento (aba <b>Lançamentos</b>, botão <b>+ Novo lançamento</b> ou lápis ✎), escolha a <b>Etapa da obra</b>. A coluna <b>Custo lançado</b> da aba Etapas soma as despesas de cada etapa, e o filtro <b>Etapa</b> da aba Lançamentos mostra só os lançamentos de uma etapa (ou os sem etapa).</p>
+      <p>O lançamento rápido e a baixa de contas ainda não pedem a etapa: depois de lançar, use o lápis ✎ do lançamento para escolher.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="lancamentos" aria-labelledby="t-lancamentos">
+    <h2 id="t-lancamentos">Lançamentos (extrato da obra)</h2>
+
+    <details id="novo-lancamento"><summary>Lançar, editar e remover</summary><div>
+      <ol>
+        <li>Clique em <b>+ Novo lançamento</b>. Preencha a <b>Discriminação</b> (obrigatória), a categoria, o pagador e a data.</li>
+        <li>Preencha <b>Receita (R$) ou Despesa (R$)</b>, nunca os dois no mesmo lançamento (o painel avisa). Se for receita, a categoria vira <b>Receita</b> sozinha; se for despesa com a categoria “Receita” escolhida, ela vira <b>Materiais</b> (ajuste se for outra).</li>
+        <li>Se quiser, informe o <b>nº da nota fiscal ou recibo</b>, a <b>forma de pagamento</b> (Pix, dinheiro, boleto, cartão, transferência, cheque…) e a <b>etapa da obra</b>. Eles aparecem embaixo da descrição, entram na busca e vão para a planilha exportada.</li>
+        <li>Clique em <b>Adicionar</b>.</li>
+      </ol>
+      <p>Para corrigir, clique no lápis (✎) da linha. Para apagar, clique no <b>×</b>.</p>
+      <p class="atencao">O <b>×</b> apaga <b>na hora, sem pedir confirmação</b>. Logo depois aparece embaixo da tela a barra <span class="msg">Lançamento removido.</span> com o botão <b>Desfazer</b>, por cerca de 12 segundos. Se o lançamento veio da baixa de uma conta, a conta volta a ficar em aberto (e o Desfazer também desfaz isso).</p>
+    </div></details>
+
+    <details id="filtro-periodo"><summary>Buscar e filtrar lançamentos (período, categoria, fornecedor…)</summary><div>
+      <ul>
+        <li><b>Buscar</b>: digite parte da descrição, do pagador ou da categoria (ex.: “cimento”). A lista filtra enquanto você digita, sem diferenciar acentos.</li>
+        <li><b>Categoria</b>, <b>Tipo</b> (só receitas ou só despesas) e <b>Pagador / fornecedor</b>: escolha na lista.</li>
+        <li><b>Período</b>: use as datas “de” e “até” ou os atalhos <b>Este mês</b>, <b>Mês passado</b>, <b>Últimos 30 dias</b>, <b>Últimos 90 dias</b> e <b>Este ano</b> (clicar de novo no atalho desliga).</li>
+        <li>Abaixo dos filtros aparecem as <b>despesas por categoria</b> do que está filtrado, e o rodapé da tabela mostra o <b>total filtrado</b>.</li>
+        <li><b>Limpar filtros</b> volta a mostrar tudo. Os filtros não ficam salvos: ao recarregar a página, tudo aparece de novo.</li>
+      </ul>
+      <p>A coluna <b>Saldo</b> continua sendo o saldo acumulado de toda a obra até aquela data, mesmo com filtros.</p>
+    </div></details>
+
+    <details id="exportar"><summary>Exportar para o contador (CSV e XML)</summary><div>
+      <ul>
+        <li><b>Exportar CSV</b>: planilha com Discriminação, Categoria, Pagador, Data, Receita e Despesa, separada por ponto e vírgula. Abre no Excel e no Google Planilhas.</li>
+        <li><b>Baixar XML</b>: os mesmos lançamentos em XML, ordenados por data.</li>
+      </ul>
+      <p>As duas exportações trazem <b>exatamente o que está filtrado</b> na tela (período, busca, categoria, tipo e pagador), só da obra que está aberta. Exemplo: para mandar ao contador só as despesas de materiais de outubro, filtre <b>Categoria: Materiais</b> e o período, e clique em <b>Exportar CSV</b>.</p>
+    </div></details>
+
+    <details id="importar"><summary>Importar lançamentos de uma planilha</summary><div>
+      <ol>
+        <li>Clique em <b>Importar planilha</b> e em <b>Selecionar arquivo</b>. Aceita <b>CSV, XLS ou XLSX de até 5 MB</b>. No Excel, só a <b>primeira aba</b> é lida.</li>
+        <li>A <b>primeira linha</b> precisa ter os nomes das colunas. O painel reconhece:
+          <ul>
+            <li><b>descrição</b> (ou discriminação, histórico, item), <b>data</b>, <b>categoria</b>, <b>pagador</b> (ou fornecedor, cliente);</li>
+            <li><b>receita</b> (ou crédito, entrada) e <b>despesa</b> (ou débito, saída); ou uma coluna só de <b>valor</b>, em que negativo é despesa e positivo é receita (ou uma coluna <b>tipo</b>).</li>
+          </ul>
+        </li>
+        <li>Datas aceitas: 31/12/2026, 31/12/26 ou 2026-12-31. Valores podem ter “R$”, ponto de milhar e vírgula.</li>
+        <li>Na prévia, desmarque o que não quer e ajuste a categoria de cada linha, se precisar.</li>
+        <li>Clique em <b>Importar lançamentos</b>.</li>
+      </ol>
+      <p class="atencao">O painel <b>não detecta duplicados</b>: importar o mesmo arquivo duas vezes duplica os lançamentos.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="contas" aria-labelledby="t-contas">
+    <h2 id="t-contas">Contas a pagar e a receber</h2>
+
+    <details id="nova-conta"><summary>Cadastrar uma conta (boleto, parcela, recebimento futuro)</summary><div>
+      <ol>
+        <li>Na aba <b>Contas a pagar/receber</b>, clique em <b>+ Conta a pagar</b> ou <b>+ Conta a receber</b>.</li>
+        <li>Preencha <b>Descrição</b>, <b>Valor</b> e <b>Vencimento</b> (obrigatórios), além do fornecedor ou cliente e, na conta a pagar, a categoria.</li>
+        <li>Use <b>Observação</b> para o número do boleto ou da nota. Para repetir todo mês, veja <a href="#recorrencia">Recorrência</a>.</li>
+        <li>Clique para salvar. A conta aparece em <b>Em aberto</b> e no <b>Calendário</b>.</li>
+      </ol>
+    </div></details>
+
+    <details id="dar-baixa"><summary>Marcar como paga ou recebida (dar baixa)</summary><div>
+      <ol>
+        <li>Na linha da conta, clique em <b>Pagar</b> (ou <b>Receber</b>).</li>
+        <li>Confira a <b>data</b> e o <b>valor</b>. Pode mudar o valor se pagou com juros, desconto ou parcial.</li>
+        <li>Confirme. A conta vira <b>Paga</b> e o valor <b>entra automaticamente no extrato</b> (aba Lançamentos).</li>
+      </ol>
+      <p>Errou? Clique em <b>Desfazer baixa</b>: a conta volta a ficar em aberto e o lançamento sai do extrato.</p>
+    </div></details>
+
+    <details id="excluir-conta"><summary>Excluir uma conta (ou uma série de parcelas)</summary><div>
+      <p>Clique no <b>×</b> da conta. Se ela fizer parte de uma recorrência ou de um parcelamento, o painel faz até duas perguntas:</p>
+      <ol>
+        <li><b>“Excluir esta e também as outras … em aberto?”</b> — <b>OK</b> apaga a série inteira que ainda está em aberto.</li>
+        <li>Se você clicou em <b>Cancelar</b>, ele pergunta <b>“Excluir só a conta … (as outras continuam)?”</b> — <b>OK</b> apaga só esta; <b>Cancelar</b> desiste e não apaga nada.</li>
+      </ol>
+      <p>Se a conta já estava paga, o lançamento no extrato é mantido. Depois de excluir, use o botão <b>Desfazer</b> que aparece embaixo da tela se tiver sido engano.</p>
+    </div></details>
+
+    <details id="filtros-contas"><summary>Buscar, filtrar e exportar contas</summary><div>
+      <ul>
+        <li>Alterne entre <b>A pagar</b> e <b>A receber</b> e escolha <b>Em aberto</b>, <b>Vencidas</b>, <b>Pagas</b> ou <b>Todas</b>. Com mais de uma obra, escolha <b>Só esta obra</b> ou <b>Todas as obras</b>.</li>
+        <li><b>Buscar</b> (descrição, fornecedor/cliente ou observação), <b>Categoria</b>, <b>Fornecedor</b> (ou <b>Cliente</b>) e <b>Mês de vencimento</b> refinam a lista.</li>
+        <li>Os indicadores do topo (em aberto, vencido, vence em 7 dias, pago no mês) consideram a busca, a categoria e o fornecedor escolhidos. Ex.: escolha um fornecedor para ver quanto você ainda deve a ele.</li>
+        <li><b>Exportar CSV</b> baixa a planilha das contas que estão na tela, com vencimento, situação, data e valor pago.</li>
+      </ul>
+      <p>Ao editar uma conta já paga, o lançamento ligado a ela recebe a nova descrição, categoria e pessoa, mas <b>não</b> o novo valor nem a nova data. Para corrigir esses dois, desfaça a baixa, edite e dê baixa de novo.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="calendario" aria-labelledby="t-calendario">
+    <h2 id="t-calendario">Calendário</h2>
+    <details id="usar-calendario"><summary>Como usar o calendário de contas</summary><div>
+      <p>O calendário fica no <b>Painel da construtora</b>, na aba <b>Calendário de contas</b>. Ele mostra as contas de <b>todas as obras</b> juntas; use a caixa <b>Todas as obras</b> para ver só uma obra.</p>
+      <ul>
+        <li>Mostra só as <b>contas</b> (a pagar, a receber ou ambas), não os lançamentos avulsos do extrato.</li>
+        <li>Cada dia mostra o valor e a quantidade de contas. Vermelho = vencida, amarelo = em aberto, verde = tudo pago. Hoje fica destacado.</li>
+        <li>Clique num dia para ver as contas dele, dar baixa, editar ou usar <b>+ Nova conta com vencimento neste dia</b>.</li>
+        <li>Use ‹ e › para trocar de mês e <b>Hoje</b> para voltar ao mês atual.</li>
+        <li>Se houver contas em aberto que venceram <b>antes do mês mostrado</b>, aparece um aviso vermelho no topo com o botão <b>Ver contas vencidas</b>.</li>
+      </ul>
+      <p>Na <b>Visão geral de uma obra</b>, o cartão de contas avisa quantas contas a pagar <b>daquela obra</b> estão vencidas ou vencem nos próximos 7 dias. Com contas vencidas, o botão <b>Ver contas vencidas</b> abre a lista delas; sem contas vencidas, <b>Ver calendário de contas</b> abre o calendário já filtrado nessa obra.</p>
+      <p>As contas vencidas de <b>todas as obras</b> aparecem no <b>Painel geral</b> da construtora, com o nome das obras que têm atraso.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="maodeobra" aria-labelledby="t-maodeobra">
+    <h2 id="t-maodeobra">Mão de obra e quentinhas</h2>
+
+    <details id="equipe"><summary>Cadastrar a equipe</summary><div>
+      <ol>
+        <li>Clique em <b>+ Adicionar à equipe</b>.</li>
+        <li>Informe o <b>Nome</b> (obrigatório) e o <b>Valor da diária</b>.</li>
+        <li>Escolha o <b>Cargo</b> na lista: Pedreiro, Ajudante, Metalúrgico, Eletricista ou Bombeiro (encanador). Se não estiver na lista, escolha <b>Outro (digitar)…</b> e escreva o cargo no campo <b>Qual cargo?</b>. Os cargos digitados passam a aparecer na lista nas próximas vezes.</li>
+      </ol>
+      <p>A equipe é usada em todas as quinzenas da obra. Se já existir alguém com o mesmo nome, a pessoa <b>não</b> é adicionada de novo e aparece o aviso <span class="msg">Já existe "…" na equipe desta obra. Use outro nome (ex.: com o sobrenome).</span> Use nomes diferentes (por exemplo, “José Silva” e “José Souza”). Tirar alguém da equipe (×, sem confirmação) não muda as quinzenas antigas.</p>
+    </div></details>
+
+    <details id="quinzena"><summary>Criar uma quinzena e marcar os dias</summary><div>
+      <ol>
+        <li>Clique em <b>+ Nova quinzena</b>. Dê um <b>título</b> (ex.: “1ª Quinzena — Setembro/2026”), informe a <b>data de início e de fim</b> (até 60 dias) e o valor de cada quentinha.</li>
+        <li>Em <b>+ adicionar funcionário…</b>, escolha as pessoas da equipe.</li>
+        <li>Clique na casa de cada dia para marcar. Cada clique passa para o próximo código:</li>
+      </ol>
+      <div class="tabela" tabindex="0" role="region" aria-label="Códigos dos dias da quinzena">
+      <table>
+        <thead><tr><th scope="col">Código</th><th scope="col">Significado</th></tr></thead>
+        <tbody>
+          <tr><td>DC</td><td data-rotulo="Significado">Diária com quentinha</td></tr>
+          <tr><td>DS</td><td data-rotulo="Significado">Diária sem quentinha</td></tr>
+          <tr><td>CC</td><td data-rotulo="Significado">Contrato com quentinha</td></tr>
+          <tr><td>CS</td><td data-rotulo="Significado">Contrato sem quentinha</td></tr>
+          <tr><td>MC</td><td data-rotulo="Significado">Meia diária com quentinha</td></tr>
+          <tr><td>MS</td><td data-rotulo="Significado">Meia diária sem quentinha</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Depois de MS, o próximo clique limpa a casa. O painel calcula diária, contrato, quentinhas e o total da quinzena sozinho (meia diária conta metade).</p>
+      <p><b>Atalhos:</b> o botão <b>Seg–sex</b>, na linha de cada funcionário, marca <b>DC</b> em todos os dias de segunda a sexta que estão vazios (depois é só ajustar faltas e sábados). Ao criar uma quinzena, deixe marcada a opção <b>Trazer os funcionários da quinzena anterior</b> para não precisar adicionar a equipe de novo; os dias vêm em branco, a diária é a atual da equipe e os lançamentos de contrato não se repetem.</p>
+      <p class="atencao">Se a quinzena for criada <b>sem datas</b>, ou com o início depois do fim, ela fica <b>sem as colunas dos dias</b>. Nesse caso, exclua e crie de novo com as datas certas.</p>
+    </div></details>
+
+    <details id="contrato"><summary>Empreiteiro ou serviço com valor fechado (contrato)</summary><div>
+      <p>Na quinzena, clique em <b>+ Lançamento de contrato</b>, informe a descrição e o valor. Ele entra como uma linha de “Contrato”, sem marcação de dias.</p>
+      <p>Na linha de um funcionário com diária, o valor de <b>Contrato</b> é recalculado a cada clique nos dias. Valores digitados à mão nessa coluna são substituídos.</p>
+    </div></details>
+
+    <details id="quinzena-paga"><summary>Marcar a quinzena como paga e gerar o PDF</summary><div>
+      <ul>
+        <li>Marque <b>Paga</b> no cartão da quinzena depois de pagar a equipe. O painel pergunta:
+          <ul>
+            <li><b>Marcar e lançar no extrato</b>: cria as despesas de mão de obra e de quentinhas da quinzena, com a data de hoje (a quinzena ganha o selo “lançada no extrato”);</li>
+            <li><b>Só marcar como paga</b>: use se você já lançou esse pagamento à mão, para não contar duas vezes.</li>
+          </ul></li>
+        <li>Só quinzenas pagas entram como executado de Mão de obra e Quentinha na Visão geral. Ao desmarcar <b>Paga</b>, os lançamentos que o painel criou também saem do extrato (ele pergunta antes).</li>
+        <li>Com muitas quinzenas, use os botões <b>Todas</b>, <b>Pendentes</b> e <b>Pagas</b>, acima da lista, para ver só as que ainda faltam pagar.</li>
+        <li><b>Baixar PDF</b> gera o resumo da quinzena (dias, diárias, contratos, quentinhas e total) para conferência e pagamento.</li>
+        <li>O valor de cada quentinha pode ser mudado em <b>editar valor unit.</b></li>
+      </ul>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="materiais" aria-labelledby="t-materiais">
+    <h2 id="t-materiais">Materiais</h2>
+    <details id="usar-materiais"><summary>Lista de materiais previstos</summary><div>
+      <ol>
+        <li>Clique em <b>+ Novo item</b>. Informe a discriminação e, se quiser, a <b>quantidade</b>, a <b>unidade</b> (saco, m³, milheiro…), o <b>preço unitário</b>, o fornecedor e a etapa da obra. Com quantidade e preço, o <b>valor estimado</b> é calculado sozinho; sem eles, digite só o valor estimado.</li>
+        <li>Use <b>Buscar item</b> e os botões <b>Todos</b>, <b>A comprar</b> e <b>Comprados</b> para ver só o que interessa (ex.: a lista do que ainda falta comprar para levar à loja).</li>
+      </ol>
+      <p>A soma dos valores estimados é o <b>orçamento de Materiais</b> da Visão geral. O executado vem das <b>despesas com categoria Materiais</b> no extrato.</p>
+    </div></details>
+
+    <details id="compra-material"><summary>Registrar a compra de um material</summary><div>
+      <ol>
+        <li>Marque a caixinha do item. Abre a janela <b>Registrar compra</b>.</li>
+        <li>Confira o <b>valor pago</b> (vem preenchido com o estimado), a <b>data</b> e o <b>fornecedor</b>.</li>
+        <li>Deixe marcado <b>Lançar esta despesa no extrato</b> para o painel lançar sozinho (categoria Materiais, na etapa do item). Se você já lançou essa compra à mão ou numa conta a pagar, desmarque para não contar duas vezes.</li>
+        <li>Clique em <b>Marcar como comprado</b>.</li>
+      </ol>
+      <p>A tabela mostra o <b>estimado</b> e o <b>pago</b> de cada item, com a diferença (vermelho = pagou mais caro). Para desfazer, desmarque a caixinha: o painel pergunta e tira o lançamento automático do extrato. O <b>×</b> exclui o item (pede confirmação; o lançamento da compra no extrato é mantido).</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="arquivos" aria-labelledby="t-arquivos">
+    <h2 id="t-arquivos">Arquivos da obra</h2>
+    <details id="usar-arquivos"><summary>Guardar projetos, contratos, fotos e links</summary><div>
+      <ol>
+        <li>Clique em <b>+ Adicionar arquivo</b>, dê um nome e escolha a categoria (projeto arquitetônico, estrutural, elétrico, hidráulico, documento, foto ou outro).</li>
+        <li>Escolha o tipo:
+          <ul>
+            <li><b>Link</b> (recomendado): cole o endereço do Google Drive, OneDrive, Dropbox etc. Precisa começar com <b>https://</b>.</li>
+            <li><b>Enviar arquivo pequeno</b>: até <b>1,5 MB</b> por arquivo.</li>
+          </ul>
+        </li>
+      </ol>
+      <p>Com vários arquivos, use <b>Buscar arquivo</b> e o filtro de <b>Categoria</b> (ex.: só os projetos elétricos).</p>
+      <p class="atencao">Cada construtora tem cerca de <b>15 MB</b> de espaço no total, somando todos os dados e anexos. Para projetos e fotos, prefira <b>links</b>. Se o painel começar a mostrar <span class="msg">Não foi possível salvar</span>, remova anexos grandes e troque por links.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="empresa" aria-labelledby="t-empresa">
+    <h2 id="t-empresa">Painel da construtora e fluxo de caixa</h2>
+
+    <details id="todas-obras"><summary>Ver os números da construtora inteira (Painel geral)</summary><div>
+      <p>O painel sempre abre no <b>Painel da construtora</b>. Ele tem 4 abas: <b>Painel geral</b>, <b>Calendário de contas</b>, <b>Fluxo de caixa</b> e <b>Relatórios</b>. Para chegar nele de dentro de uma obra, clique em <b>← Painel da construtora</b>.</p>
+      <p>No <b>Painel geral</b>, cada obra aparece num <b>quadrado</b> com: nome e endereço, o selo <b>Contas em dia</b> (verde) ou <b>conta vencida</b> (vermelho), quanto já foi recebido do valor de venda, quanto já foi gasto do custo previsto (a barra fica vermelha se passar de 100%), o saldo e quanto a obra está pronta (se você cadastrou as <a href="#criar-etapas">etapas</a>). <b>Clique no quadrado para abrir a obra.</b></p>
+      <p>Se alguma obra tiver conta a pagar vencida, aparece um aviso vermelho com o nome das obras e o botão <b>Ver contas vencidas</b>. Embaixo ficam os <b>Totais da construtora</b>: valor de venda, recebido, quanto falta receber, gasto, saldo em caixa, contas a pagar em aberto e lucro projetado somado.</p>
+    </div></details>
+
+    <details id="fluxo-caixa"><summary>Como ler o fluxo de caixa previsto</summary><div>
+      <p>Fica na aba <b>Fluxo de caixa</b> do Painel da construtora.</p>
+      <ol>
+        <li>Ele parte do <b>saldo em caixa de hoje</b> (tudo o que foi recebido menos tudo o que foi gasto no extrato).</li>
+        <li>Para cada um dos próximos 6 meses, soma as <b>contas a receber</b> (entradas) e subtrai as <b>contas a pagar</b> (saídas) que vencem naquele mês.</li>
+        <li>O <b>saldo projetado</b> é o acumulado mês a mês. As barras mostram esse saldo: verde se positivo, vermelho se negativo.</li>
+      </ol>
+      <p>Contas que já venceram e continuam em aberto entram no mês atual (marcado com *). Se o saldo ficar negativo em algum mês, aparece um aviso no topo. Use a caixa <b>Obra</b> para ver o fluxo de uma obra só.</p>
+      <p class="atencao">O fluxo de caixa só enxerga o que está cadastrado em <b>Contas a pagar/receber</b>. Para ele ficar fiel, cadastre as parcelas do cliente como contas a receber e os boletos e parcelas como contas a pagar (dá para usar <a href="#recorrencia">Repetir todo mês</a>).</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="relatorios" aria-labelledby="t-relatorios">
+    <h2 id="t-relatorios">Relatórios</h2>
+
+    <details id="rel-fornecedores"><summary>Quanto paguei a cada fornecedor</summary><div>
+      <ol>
+        <li>No <b>Painel da construtora</b>, abra a aba <b>Relatórios</b>. Escolha a <b>obra</b> (ou todas) e o <b>período</b> (datas ou atalhos como <b>Este mês</b> e <b>Este ano</b>).</li>
+        <li>A tabela <b>Por fornecedor</b> mostra, para cada fornecedor/pagador: as principais categorias, a quantidade de lançamentos, o total <b>pago no período</b> (despesas do extrato) e o que está <b>em aberto hoje</b> em contas a pagar.</li>
+        <li>Use <b>Buscar fornecedor</b> para achar um nome e <b>Exportar CSV</b> para baixar a planilha.</li>
+      </ol>
+      <p>O relatório agrupa pelo nome digitado no campo fornecedor/pagador. Para não aparecer o mesmo fornecedor duas vezes, escreva o nome sempre do mesmo jeito (o painel sugere nomes já usados).</p>
+    </div></details>
+
+    <details id="rel-funcionarios"><summary>Quanto cada funcionário trabalhou e recebeu</summary><div>
+      <p>A tabela <b>Por funcionário</b>, na aba <b>Relatórios</b>, soma as quinzenas da obra (ou de todas) que têm dias dentro do período: número de quinzenas, dias de diária (meia diária conta 0,5), dias de contrato, quentinhas, <b>valor total</b> e quanto <b>já foi pago</b> (só quinzenas marcadas como Paga). Quem trabalhou em mais de uma obra aparece uma vez só, com o número de obras.</p>
+      <p>Quinzenas criadas antes desta versão não guardavam as datas de início e fim: elas aparecem quando não há período escolhido, mas ficam de fora quando você escolhe um período (a tabela avisa quantas).</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="usuarios" aria-labelledby="t-usuarios">
+    <h2 id="t-usuarios">Usuários e permissões</h2>
+
+    <details id="permissoes"><summary>Quais são as permissões</summary><div>
+      <ul>
+        <li><b>Administrador</b>: tudo, mais usuários, assinatura e dados da construtora.</li>
+        <li><b>Edição</b>: vê e altera obras, lançamentos, contas, quinzenas, materiais e arquivos.</li>
+        <li><b>Visualização</b>: só vê. Pode trocar de aba e de obra, filtrar e baixar planilhas e PDFs, mas não altera nada (aparece <span class="msg">Seu acesso é só de visualização.</span>).</li>
+      </ul>
+    </div></details>
+
+    <details id="convidar"><summary>Convidar alguém da equipe</summary><div>
+      <ol>
+        <li>Clique em <b>Usuários</b>, no topo (só administrador).</li>
+        <li>Informe o <b>e-mail</b> (obrigatório) e, se quiser, o nome e o WhatsApp. Escolha a <b>permissão</b>.</li>
+        <li>Clique em <b>Cadastrar e enviar convite</b>. A pessoa recebe um e-mail com o link para criar a senha.</li>
+      </ol>
+      <p>Avise a pessoa antes de convidar e cadastre só o necessário: a construtora é responsável pelos dados da equipe (LGPD).</p>
+    </div></details>
+
+    <details id="gerenciar-usuarios"><summary>Mudar permissão, inativar, reenviar ou excluir convite</summary><div>
+      <ul>
+        <li><b>Nome, WhatsApp e permissão</b> podem ser alterados direto na lista. Salva ao sair do campo.</li>
+        <li><b>Inativar</b>: a pessoa deixa de entrar e de ver os dados na hora. <b>Reativar</b> devolve o acesso com a mesma permissão.</li>
+        <li><b>Reenviar</b>: manda o convite de novo (para quem ainda não entrou).</li>
+        <li><b>Excluir</b>: apaga um convite que ainda não foi aceito.</li>
+      </ul>
+      <p>Você não pode alterar a sua própria linha, e a construtora precisa ter sempre pelo menos um administrador ativo. Para deixar de ser administrador, promova outra pessoa primeiro.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="assinatura" aria-labelledby="t-assinatura">
+    <h2 id="t-assinatura">Assinatura e pagamento</h2>
+
+    <details id="teste-gratis"><summary>Como funciona o teste grátis</summary><div>
+      <p>Toda construtora nova ganha um período de teste grátis (hoje, 7 dias) com tudo liberado e sem cartão. Para continuar depois, o administrador paga a primeira mensalidade. Veja o valor e as regras na <a href="index.html#planos">página de planos</a>.</p>
+    </div></details>
+
+    <details id="pagar"><summary>Como pagar a mensalidade</summary><div>
+      <ol>
+        <li>Clique em <b>Assinatura</b>, no topo (só administrador).</li>
+        <li>Clique em <b>Pagar mensalidade</b> e depois em <b>Abrir fatura</b>.</li>
+        <li>Na página da fatura (do Asaas, nosso intermediador), escolha <b>Pix, boleto ou cartão</b>.</li>
+      </ol>
+      <p>Pix e cartão costumam ser confirmados em poucos minutos; boleto pode levar até 3 dias úteis. As próximas faturas chegam por e-mail todo mês e também aparecem na tabela <b>Faturas</b>, com o link <b>Pagar</b> ou <b>Ver</b>.</p>
+    </div></details>
+
+    <details id="paguei"><summary>Paguei e o acesso não voltou</summary><div>
+      <ul>
+        <li>Clique em <b>Já paguei, verificar</b>. Se aparecer <span class="msg">Pagamento ainda não confirmado…</span>, aguarde: Pix e cartão levam alguns minutos; boleto, até 3 dias úteis.</li>
+        <li>Confira na tabela <b>Faturas</b> se o pagamento foi feito na fatura certa (a mais recente em aberto).</li>
+        <li>Se pagou em duplicidade ou um valor errado, veja a <a href="reembolso.html#indevida">Política de Reembolso</a>.</li>
+      </ul>
+    </div></details>
+
+    <details id="atraso"><summary>O que acontece se atrasar</summary><div>
+      <p>Depois do vencimento ainda há uma tolerância (hoje, 3 dias) com acesso normal. Depois disso, o acesso de toda a equipe fica <b>pausado</b>, mas <b>nada é apagado</b>. O administrador vê a tela <b>Assinatura pendente</b> com o botão <b>Pagar mensalidade</b>, e o acesso volta sozinho quando o pagamento é confirmado. Quem não é administrador vê um aviso para falar com o administrador.</p>
+    </div></details>
+
+    <details id="cancelar"><summary>Como cancelar a assinatura</summary><div>
+      <ol>
+        <li>Clique em <b>Assinatura</b> e, no fim da tela, em <b>Cancelar assinatura</b>.</li>
+        <li>Leia o aviso e clique em <b>Confirmar cancelamento</b>.</li>
+      </ol>
+      <p>As cobranças param na hora e o acesso continua até o fim do período já pago (ou do teste grátis). Não há multa nem fidelidade. Antes da data final, exporte o que precisar (<a href="#exportar">CSV/XML</a> e <a href="#quinzena-paga">PDFs</a>).</p>
+      <p>Mudou de ideia? Antes da data final, clique em <b>Desistir do cancelamento</b>, na mesma tela.</p>
+    </div></details>
+
+    <details id="reembolso"><summary>Quero o dinheiro de volta (7 dias)</summary><div>
+      <p>Se você pagou a <b>primeira mensalidade há até 7 dias</b>, pode cancelar com <b>reembolso integral</b>:</p>
+      <ol>
+        <li>Clique em <b>Assinatura &gt; Cancelar assinatura</b>.</li>
+        <li>Clique em <b>Cancelar agora com reembolso integral</b>.</li>
+      </ol>
+      <p>O estorno é pedido na hora ao Asaas e o acesso termina imediatamente. No cartão, o crédito aparece na fatura atual ou na seguinte; no Pix, volta para a conta de quem pagou. Depois dos 7 dias não há devolução proporcional. Regras completas na <a href="reembolso.html">Política de Reembolso</a>.</p>
+    </div></details>
+
+    <details id="voltar"><summary>Cancelei e quero voltar</summary><div>
+      <p>Entre normalmente. O administrador vê a tela <b>Assinatura cancelada</b> com o botão <b>Assinar novamente</b>: pague a fatura e tudo volta como estava. Os dados ficam guardados por <b>90 dias</b> depois do fim do acesso; depois disso, são excluídos.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="celular" aria-labelledby="t-celular">
+    <h2 id="t-celular">No celular</h2>
+    <details id="instalar"><summary>Instalar o painel como aplicativo</summary><div>
+      <p>Não precisa baixar nada da loja. Abra o site no navegador do celular e:</p>
+      <ul>
+        <li><b>Android (Chrome)</b>: toque nos três pontinhos <kbd>⋮</kbd> e em <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).</li>
+        <li><b>iPhone (Safari)</b>: toque em <b>Compartilhar</b> (quadrado com seta) e em <b>Adicionar à Tela de Início</b>.</li>
+      </ul>
+      <p>O ícone laranja do prédio aparece na tela do celular. O painel continua precisando de internet: nenhum dado das obras fica guardado no aparelho.</p>
+    </div></details>
+    <details id="tela-celular"><summary>Como o painel aparece no celular</summary><div>
+      <ul>
+        <li>Os botões do topo (Construtora, Usuários, Assinatura, Ajuda, Sair…) ficam no botão <b>☰ Menu</b>.</li>
+        <li>Nas abas <b>Lançamentos</b> e <b>Contas</b>, cada linha vira um <b>cartão</b>, com o nome de cada campo ao lado do valor. Não é preciso arrastar a tela para o lado.</li>
+        <li>As demais tabelas (quinzena, relatórios, cronograma) podem ser arrastadas para o lado com o dedo.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="dados" aria-labelledby="t-dados">
+    <h2 id="t-dados">Seus dados e privacidade</h2>
+    <details id="exportar-tudo"><summary>Como levar meus dados (antes de cancelar, por exemplo)</summary><div>
+      <p>Para cada obra, use <b>Exportar CSV</b> ou <b>Baixar XML</b> (aba Lançamentos) e <b>Baixar PDF</b> em cada quinzena. Arquivos anexados podem ser baixados um a um na aba Arquivos.</p>
+    </div></details>
+    <details id="lgpd"><summary>Quem vê meus dados e quais são meus direitos (LGPD)</summary><div>
+      <p>Cada construtora só vê os próprios dados, e cada usuário só vê o que a permissão dele permite. Não usamos publicidade nem cookies de rastreamento. Como pedir acesso, correção ou exclusão dos seus dados está na <a href="privacidade.html#direitos">Política de Privacidade</a>.</p>
+      <p>Se você é funcionário ou cliente de uma obra cadastrada por uma construtora, o pedido deve ser feito primeiro a ela.</p>
+    </div></details>
+    <details id="apaguei"><summary>Apaguei algo sem querer</summary><div>
+      <p><b>Logo depois de apagar:</b> aparece embaixo da tela uma barra com o botão <b>Desfazer</b> (por cerca de 12 segundos). Clique nele e o que foi apagado volta. Vale para lançamentos, contas, obras, etapas, quinzenas, pessoas da equipe, itens de material e arquivos. Só a <b>última</b> exclusão pode ser desfeita assim.</p>
+      <p><b>Passou o tempo ou foi há mais tempo:</b> o administrador pode <a href="#restaurar-versao">voltar para uma versão anterior</a>.</p>
+      <p>Lançamentos, arquivos e pessoas da equipe são apagados sem pedir confirmação; obras, quinzenas, etapas, contas e itens de material pedem confirmação, e a exclusão de uma obra apaga junto tudo o que é dela.</p>
+    </div></details>
+    <details id="restaurar-versao"><summary>Voltar para uma versão anterior (Histórico)</summary><div>
+      <p>O sistema guarda as <b>últimas 100 gravações</b> dos dados da construtora. Só o <b>administrador</b> vê o botão <b>Histórico</b> no topo (no celular, dentro do <b>☰ Menu</b>).</p>
+      <ol>
+        <li>Clique em <b>Histórico</b>. Cada linha mostra <b>como os dados estavam até</b> aquela data e hora, e quem tinha salvo.</li>
+        <li>Clique em <b>Ver resumo</b> para ver quantas obras, lançamentos, contas, materiais e arquivos havia naquela versão e comparar com a linha <b>Hoje</b>.</li>
+        <li>Achou a versão certa? Clique em <b>Restaurar</b> e confirme.</li>
+      </ol>
+      <p class="atencao">A restauração vale para <b>todas as obras</b> e para <b>toda a equipe</b>: o que foi lançado depois daquela data deixa de aparecer. A versão de hoje fica guardada no próprio Histórico, então, se errar, é só restaurar de novo a linha mais recente.</p>
+    </div></details>
+  </section>
+
+  <!-- ===================================================== -->
+  <section class="tema" id="problemas" aria-labelledby="t-problemas">
+    <h2 id="t-problemas">Deu problema? Mensagens e soluções</h2>
+
+    <details id="sem-conexao"><summary>Apareceu “Sem conexão” ou “a alteração não foi salva”</summary><div>
+      <p>Se aparecer <span class="msg">Não foi possível carregar os dados da nuvem…</span> ao entrar, ou <span class="msg">Sem conexão com a nuvem: a alteração não foi salva. Recarregue a página.</span>, <b>nada do que você fizer será salvo</b> até recarregar. Isso evita apagar os dados da nuvem por engano.</p>
+      <ol>
+        <li>Confira a internet (abra outro site).</li>
+        <li>Recarregue a página (<kbd>F5</kbd> no computador; no celular, puxe a tela para baixo).</li>
+        <li>Refaça a última alteração e confira se o topo mostra <b>Sincronizado</b>.</li>
+      </ol>
+    </div></details>
+
+    <details id="nao-salvou"><summary>“Não foi possível salvar. Verifique a conexão.”</summary><div>
+      <p>Normalmente é a internet: espere voltar e faça a alteração de novo. Se a internet estiver boa e o erro continuar, o espaço da construtora (cerca de 15 MB) pode ter acabado: remova arquivos anexados grandes na aba <b>Arquivos</b> e use links no lugar.</p>
+    </div></details>
+
+    <details id="sumiu-lancamento"><summary>Sumiu um lançamento que alguém tinha feito</summary><div>
+      <p>Se duas pessoas alteram a mesma construtora <b>ao mesmo tempo</b>, quem salva por último pode substituir o que o outro acabou de fazer. Para evitar: <b>recarregue a página antes de lançar</b> quando outra pessoa estiver usando e combinem quem lança o quê. Confira se o lançamento não está escondido pelo <b>filtro de período</b> ou em outra <b>obra</b>.</p>
+    </div></details>
+
+    <details id="numeros"><summary>Os números da Visão geral não batem com o extrato</summary><div>
+      <ul>
+        <li>“Despesas totais” e “Saldo em caixa” usam só o <b>extrato</b> (aba Lançamentos e contas já baixadas).</li>
+        <li>O progresso de <b>Mão de obra</b> e <b>Quentinha</b> usa as <b>quinzenas marcadas como Paga</b>. Elas só entram no extrato se, ao marcar, você escolheu <b>Marcar e lançar no extrato</b>.</li>
+        <li>Itens de material marcados como comprados só viram despesa se a opção <b>Lançar esta despesa no extrato</b> estava marcada.</li>
+      </ul>
+      <p>Veja <a href="#progresso">Progresso por categoria</a>.</p>
+    </div></details>
+
+    <details id="erros-entrada"><summary>Mensagens ao entrar ou criar conta</summary><div>
+      <ul>
+        <li><span class="msg">E-mail ou senha incorretos.</span> Confira o e-mail e use <a href="#esqueci-senha">Esqueci a senha</a>.</li>
+        <li><span class="msg">Este e-mail já tem conta…</span> Clique em <b>Entrar</b> ou em <b>Esqueci a senha</b>.</li>
+        <li><span class="msg">Código inválido ou expirado. Peça um novo.</span> Use o código mais recente ou clique em <b>Reenviar código</b>.</li>
+        <li><span class="msg">E-mail ainda não confirmado…</span> Crie a conta de novo com o mesmo e-mail para receber outro código.</li>
+        <li><span class="msg">A senha precisa ter pelo menos 8 caracteres.</span> / <span class="msg">Use letras e números na senha.</span> / <span class="msg">As senhas não conferem.</span></li>
+        <li><span class="msg">Senha fraca ou já vazada na internet. Escolha outra.</span> Use outra senha, que você não use em outros sites.</li>
+        <li><span class="msg">Muitas tentativas…</span> Aguarde um minuto.</li>
+        <li><span class="msg">Para continuar, marque que leu e aceita os Termos…</span> Marque a caixa de aceite.</li>
+        <li><span class="msg">Sem conexão com a internet.</span> Confira a internet e tente de novo.</li>
+      </ul>
+    </div></details>
+
+    <details id="erros-cnpj"><summary>Mensagens sobre o CNPJ</summary><div>
+      <ul>
+        <li><span class="msg">Este CNPJ já tem uma construtora no painel…</span> Alguém da empresa já cadastrou: peça ao administrador dela para convidar o seu e-mail.</li>
+        <li><span class="msg">Este CNPJ ainda não aparece na base pública…</span> Preencha a razão social à mão (os outros dados são opcionais).</li>
+        <li><span class="msg">Não foi possível consultar a Receita agora.</span> Tente de novo em alguns minutos ou preencha à mão.</li>
+        <li><span class="msg">CNPJ inválido. Confira os números.</span> Algum dígito está errado.</li>
+        <li><span class="msg">…baixado ou nulo na Receita Federal…</span> CNPJs encerrados não podem ser cadastrados.</li>
+        <li><span class="msg">Limite de construtoras por conta atingido.</span> Cada conta pode criar até 3 construtoras.</li>
+        <li><span class="msg">Confirme que você representa esta empresa…</span> Marque a declaração antes de criar a construtora.</li>
+      </ul>
+    </div></details>
+
+    <details id="erros-acesso"><summary>“Acesso desativado”, “Assinatura pendente” ou “Seu acesso é só de visualização”</summary><div>
+      <ul>
+        <li><b>Acesso desativado</b>: o administrador da construtora inativou o seu usuário. Só ele pode reativar.</li>
+        <li><b>Assinatura pendente</b>: a mensalidade está atrasada. O administrador paga pela própria tela; veja <a href="#atraso">Atraso</a>.</li>
+        <li><b>Assinatura cancelada</b>: veja <a href="#voltar">Cancelei e quero voltar</a>.</li>
+        <li><b>Seu acesso é só de visualização.</b> Sua permissão é Visualização. Peça ao administrador para mudar para Edição.</li>
+        <li><span class="msg">Você não tem permissão para isso.</span> A ação é só para administradores, ou a assinatura não está em dia.</li>
+      </ul>
+    </div></details>
+
+    <details id="erros-convite"><summary>O convite não chegou ou não funciona</summary><div>
+      <ul>
+        <li>Peça para a pessoa olhar o <b>spam</b>. O administrador pode clicar em <b>Reenviar</b> na lista de usuários.</li>
+        <li><span class="msg">Este e-mail já faz parte da construtora.</span> A pessoa já está na lista: use <b>Reenviar</b> ou <b>Reativar</b>.</li>
+        <li><span class="msg">WhatsApp inválido. Use DDD + número.</span> Use 10 ou 11 números, com DDD.</li>
+        <li><span class="msg">A construtora precisa ter pelo menos um administrador ativo.</span> Promova outra pessoa a administrador antes.</li>
+      </ul>
+    </div></details>
+
+    <details id="erros-planilha"><summary>Mensagens da importação de planilha</summary><div>
+      <ul>
+        <li><span class="msg">Planilha maior que 5 MB…</span> Divida o arquivo ou salve como CSV.</li>
+        <li><span class="msg">Envie um arquivo CSV, XLS ou XLSX.</span> Outros formatos (PDF, ODS…) não são lidos.</li>
+        <li><span class="msg">Não encontramos linhas de dados nessa planilha…</span> Confira se a 1ª linha tem os nomes das colunas e se os dados estão na 1ª aba.</li>
+        <li><span class="msg">O leitor de planilhas não carregou…</span> Recarregue a página ou envie em CSV.</li>
+        <li><span class="msg">Não foi possível ler esse arquivo…</span> Abra no Excel e salve de novo como XLSX ou CSV.</li>
+        <li><span class="msg">Selecione ao menos um lançamento para importar.</span> Marque as linhas na prévia.</li>
+      </ul>
+    </div></details>
+
+    <details id="erros-outros"><summary>Outras mensagens</summary><div>
+      <ul>
+        <li><span class="msg">Arquivo maior que 1,5MB — use um link em vez de anexar.</span> Envie o arquivo para o Google Drive/OneDrive e cole o link.</li>
+        <li><span class="msg">Informe um link começando com https://</span> Copie o endereço completo do link.</li>
+        <li><span class="msg">O gerador de PDF não carregou…</span> / <span class="msg">Não foi possível gerar o PDF agora.</span> Recarregue a página e tente de novo.</li>
+        <li><span class="msg">Informe um valor maior que zero.</span> / <span class="msg">Informe o dia do mês (1 a 31).</span> / <span class="msg">Informe de 2 a 120 meses.</span></li>
+        <li>A quinzena ficou sem as colunas dos dias: veja <a href="#quinzena">Criar uma quinzena</a>.</li>
+        <li>Um funcionário não entrou na equipe: já existe alguém com o mesmo nome. Veja <a href="#equipe">Cadastrar a equipe</a>.</li>
+        <li><span class="msg">Não foi possível gerar a cobrança agora…</span> / <span class="msg">Não foi possível cancelar agora…</span> Tente de novo em alguns minutos.</li>
+        <li><span class="msg">Por segurança, abra o Painel de Obras diretamente no navegador.</span> Abra o endereço do painel numa aba normal do navegador.</li>
+        <li><b>Painel indisponível</b>: instabilidade temporária. Tente de novo mais tarde.</li>
+        <li><span class="msg">Não foi possível concluir. Tente novamente em instantes.</span> Erro temporário: recarregue a página e repita.</li>
+      </ul>
+    </div></details>
+
+    <details id="contato"><summary>Nada disso resolveu</summary><div>
+      <p>O Painel de Obras funciona por <b>autoatendimento</b>: tudo pode ser feito pelo próprio painel, seguindo esta Central de Ajuda. O e-mail <b>⟦E-MAIL DE CONTATO⟧</b> é reservado para:</p>
+      <ul>
+        <li>cobrança indevida (em duplicidade ou com valor errado);</li>
+        <li>cancelamento ou reembolso, quando o painel não estiver funcionando;</li>
+        <li>pedidos sobre dados pessoais (LGPD);</li>
+        <li>falhas no sistema que impeçam o uso (descreva o que fez, a mensagem que apareceu e, se puder, mande um print).</li>
+      </ul>
+      <p>Escreva a partir do e-mail cadastrado e informe o CNPJ da construtora.</p>
+    </div></details>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Painel de Obras</span>
+    <nav aria-label="Documentos legais">
+      <a href="ajuda.html" aria-current="page">Central de Ajuda</a>
+      <a href="termos.html">Termos de Uso</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="reembolso.html">Política de Reembolso</a>
+      <a href="index.html">Página inicial</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* Busca da Central de Ajuda: mostra só as perguntas que têm todas as palavras digitadas (sem diferenciar acentos) */
+(function(){
+  var campo=document.getElementById('q'), cont=document.getElementById('contagem'), vazio=document.getElementById('sem-resultado'), temas=document.getElementById('temas');
+  var itens=[].slice.call(document.querySelectorAll('section.tema details'));
+  var secoes=[].slice.call(document.querySelectorAll('section.tema'));
+  function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+  var textos=itens.map(function(d){ return norm(d.textContent); });
+  function filtrar(){
+    var q=norm(campo.value).trim(), palavras=q.split(/\s+/).filter(Boolean), n=0;
+    itens.forEach(function(d,i){
+      var ok=!palavras.length || palavras.every(function(p){ return textos[i].indexOf(p)>=0; });
+      d.classList.toggle('oculto', !ok); if(ok) n++;
+      if(palavras.length) d.open = ok && n<=3; // abre os primeiros resultados
+    });
+    secoes.forEach(function(s){ s.classList.toggle('oculto', !s.querySelector('details:not(.oculto)')); });
+    temas.parentNode.classList.toggle('oculto', palavras.length>0);
+    vazio.classList.toggle('oculto', n>0);
+    cont.textContent = palavras.length ? (n ? n+' resultado'+(n===1?'':'s')+' para “'+campo.value.trim()+'”' : '') : '';
+  }
+  campo.addEventListener('input', filtrar);
+  // abre a pergunta indicada no endereço (ex.: ajuda.html#esqueci-senha)
+  function abrirAncora(){
+    var id=decodeURIComponent(location.hash.slice(1)); if(!id) return; var el=document.getElementById(id); if(!el) return;
+    if(el.tagName==='DETAILS') el.open=true;
+    setTimeout(function(){ el.scrollIntoView({block:'start', behavior:'instant'}); }, 60);   // espera o navegador terminar o layout
+  }
+  window.addEventListener('hashchange', abrirAncora);
+  if(document.readyState==='complete') abrirAncora(); else window.addEventListener('load', abrirAncora);
+  document.addEventListener('click', function(e){ var a=e.target.closest('a[href^="#"]'); if(!a) return; var el=document.getElementById(a.getAttribute('href').slice(1)); if(el && el.tagName==='DETAILS') el.open=true; if(campo.value){ campo.value=''; filtrar(); } });
+})();
+</script>
+</body>
+</html>
