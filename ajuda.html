@@ -581,12 +581,33 @@ html{scroll-padding-top:230px;}   /* a busca fica fixa no topo: as perguntas abe
     <h2 id="t-assinatura">Assinatura e pagamento</h2>
 
     <details id="teste-gratis"><summary>Como funciona o teste grátis</summary><div>
-      <p>Toda construtora nova ganha um período de teste grátis (hoje, 7 dias) com tudo liberado e sem cartão. Para continuar depois, o administrador paga a primeira mensalidade. Veja o valor e as regras na <a href="index.html#planos">página de planos</a>.</p>
+      <p>Toda construtora nova ganha um período de teste grátis (hoje, 7 dias) com tudo liberado e sem cartão. No teste vale o plano <b>Completo</b> (até 15 usuários e obras sem limite). Para continuar depois, o administrador escolhe o plano e paga a primeira mensalidade. Veja os valores na <a href="index.html#planos">página de planos</a>.</p>
+    </div></details>
+
+    <details id="planos-limites"><summary>Quais são os planos e o que muda entre eles</summary><div>
+      <p>Todos os planos têm <b>todas as funções</b>. Muda só o número de usuários e de obras:</p>
+      <ul>
+        <li><b>Básico</b>: 1 usuário e até 3 obras.</li>
+        <li><b>Intermediário</b>: até 5 usuários e até 15 obras.</li>
+        <li><b>Completo</b>: até 15 usuários e obras sem limite.</li>
+      </ul>
+      <p>Os valores estão na <a href="index.html#planos">página de planos</a>. <b>Usuário</b> é cada pessoa com acesso (administrador, edição ou visualização), contando convites ainda não aceitos; usuários <b>inativados</b> não contam. <b>Obras</b> são todas as obras cadastradas, inclusive as já terminadas.</p>
+      <p>Chegou no limite? Ao tentar cadastrar mais uma obra ou convidar mais alguém aparece <span class="msg">O plano … permite até …</span> ou <span class="msg">Seu plano permite até … Para mais, mude de plano no botão "Assinatura".</span> Veja <a href="#mudar-plano">Mudar de plano</a>, ou libere espaço inativando usuários ou excluindo obras encerradas (exporte antes).</p>
+    </div></details>
+
+    <details id="mudar-plano"><summary>Mudar de plano</summary><div>
+      <ol>
+        <li>Clique em <b>Assinatura</b>, no topo (só administrador).</li>
+        <li>Em <b>Plano</b>, marque o plano novo. O painel mostra quantos usuários e obras a construtora tem hoje; planos em que ela não cabe ficam desativados.</li>
+        <li>Clique em <b>Mudar para o plano …</b>.</li>
+      </ol>
+      <p>O valor novo vale para a fatura ainda não paga e para as próximas. Se não houver fatura em aberto, aparece <span class="msg">Plano … confirmado. Nenhuma fatura em aberto: o novo valor vale a partir da próxima mensalidade.</span> Para ir para um plano menor, primeiro inative usuários (em <b>Usuários</b>) ou exclua obras até caber.</p>
     </div></details>
 
     <details id="pagar"><summary>Como pagar a mensalidade</summary><div>
       <ol>
         <li>Clique em <b>Assinatura</b>, no topo (só administrador).</li>
+        <li>Em <b>Plano</b>, marque o plano que vai assinar.</li>
         <li>Clique em <b>Pagar mensalidade</b> e depois em <b>Abrir fatura</b>.</li>
         <li>Na página da fatura (do Asaas, nosso intermediador), escolha <b>Pix, boleto ou cartão</b>.</li>
       </ol>
@@ -602,7 +623,7 @@ html{scroll-padding-top:230px;}   /* a busca fica fixa no topo: as perguntas abe
     </div></details>
 
     <details id="atraso"><summary>O que acontece se atrasar</summary><div>
-      <p>Depois do vencimento ainda há uma tolerância (hoje, 3 dias) com acesso normal. Depois disso, o acesso de toda a equipe fica <b>pausado</b>, mas <b>nada é apagado</b>. O administrador vê a tela <b>Assinatura pendente</b> com o botão <b>Pagar mensalidade</b>, e o acesso volta sozinho quando o pagamento é confirmado. Quem não é administrador vê um aviso para falar com o administrador.</p>
+      <p>Depois do vencimento ainda há uma tolerância (hoje, 3 dias) com acesso normal. Depois disso, o acesso de toda a equipe fica <b>pausado</b>, mas <b>nada é apagado</b>. O administrador vê a tela <b>Assinatura pendente</b>, escolhe o plano e clica em <b>Pagar mensalidade</b>, e o acesso volta sozinho quando o pagamento é confirmado. Quem não é administrador vê um aviso para falar com o administrador.</p>
     </div></details>
 
     <details id="cancelar"><summary>Como cancelar a assinatura</summary><div>
@@ -769,6 +790,8 @@ html{scroll-padding-top:230px;}   /* a busca fica fixa no topo: as perguntas abe
         <li>A quinzena ficou sem as colunas dos dias: veja <a href="#quinzena">Criar uma quinzena</a>.</li>
         <li>Um funcionário não entrou na equipe: já existe alguém com o mesmo nome. Veja <a href="#equipe">Cadastrar a equipe</a>.</li>
         <li><span class="msg">Não foi possível gerar a cobrança agora…</span> / <span class="msg">Não foi possível cancelar agora…</span> Tente de novo em alguns minutos.</li>
+        <li><span class="msg">O plano … permite … usuário(s) e a construtora tem …</span> ou <span class="msg">… obra(s) e a construtora tem …</span> O plano escolhido é menor do que o uso atual. Veja <a href="#mudar-plano">Mudar de plano</a>.</li>
+        <li><span class="msg">Escolha um plano.</span> Marque um dos planos na tela Assinatura antes de pagar.</li>
         <li><span class="msg">Por segurança, abra o Painel de Obras diretamente no navegador.</span> Abra o endereço do painel numa aba normal do navegador.</li>
         <li><b>Painel indisponível</b>: instabilidade temporária. Tente de novo mais tarde.</li>
         <li><span class="msg">Não foi possível concluir. Tente novamente em instantes.</span> Erro temporário: recarregue a página e repita.</li>

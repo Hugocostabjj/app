@@ -6,7 +6,7 @@
 <!-- CONEXÃO COM O BANCO: cole aqui a Project URL e a chave PÚBLICA (anon ou publishable). Nunca a service_role. -->
 <meta name="supabase-url" content="https://livaqbvyqpkfmssqllfn.supabase.co">
 <meta name="supabase-key" content="sb_publishable_7LuBukdPaWlQF7b3k1EdQQ_pV_3_S2I">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aL+1A4VLtGkXny3rb5s7ZfmFQD+qm3Qq2dJ1lq/6rkI=' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://*.supabase.co wss://*.supabase.co https://brasilapi.com.br https://open.cnpja.com; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KOI+s8ZKxZan4Q6wjW5YZUCAAwAA5sXuFvVTRqI+wUo=' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://*.supabase.co wss://*.supabase.co https://brasilapi.com.br https://open.cnpja.com; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel de Obras</title>
@@ -474,6 +474,21 @@ select.small{width:auto;padding:6px 8px;font-size:12px;border-radius:7px;}
 .assin-pagar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;}
 .assin-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;}
 .assin-nota{font-size:12.5px;color:var(--ink-muted);margin-top:10px;}
+.assin-plano-atual{font-size:12.5px;font-weight:700;color:var(--ink-secondary);margin-left:6px;}
+.assin-planos{border:0;margin:14px 0 4px;padding:0;min-width:0;}
+.assin-planos legend{font-weight:700;font-size:14px;padding:0;margin-bottom:4px;}
+.assin-planos-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;}
+.assin-plano{position:relative;display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--border-strong);border-radius:10px;padding:10px 12px 10px 36px;background:var(--bg-surface);cursor:pointer;font-size:13px;}
+.assin-plano input{position:absolute;left:12px;top:13px;margin:0;accent-color:var(--accent);}
+.assin-plano:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+.assin-plano:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px;}
+.assin-plano.nao-cabe{opacity:.65;cursor:not-allowed;}
+.ap-nome{font-weight:800;font-size:14px;}
+.ap-valor{font-weight:800;font-size:16px;}
+.ap-valor small{font-weight:500;color:var(--ink-muted);font-size:12px;}
+.ap-lim{color:var(--ink-secondary);}
+.ap-aviso{color:var(--critical);font-size:12px;}
+.dono-pl{width:100%;min-width:70px;max-width:120px;padding:6px 8px;border:1px solid var(--border-strong);border-radius:7px;background:var(--bg-surface);color:var(--ink-primary);font:inherit;font-size:13px;}
 .dono-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px;}
 .dono-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--bg-surface-2);}
 .dono-card span{display:block;font-size:12px;color:var(--ink-muted);}
@@ -1970,7 +1985,7 @@ document.addEventListener('click', function(e){
   var t = e.target.closest('[data-action]');
   if(!t) return;
   var a = t.dataset.action;
-  if(a==='new-obra'){ document.getElementById('form-nova-obra').reset(); openDialog('dlg-nova-obra'); }
+  if(a==='new-obra'){ var lo=avisoLimite('obras', STATE.obras.length); if(lo){ toast(lo); return; } document.getElementById('form-nova-obra').reset(); openDialog('dlg-nova-obra'); }
   else if(a==='edit-obra'){ fillEditObra(); openDialog('dlg-edit-obra'); }
   else if(a==='delete-obra'){ deleteObra(); }
   else if(a==='new-lancamento'){ openNewLancamento(); }
@@ -2861,7 +2876,11 @@ async function doPersist(){
     var res = await supabaseClient.from('painel_dados').upsert({construtora_id: CTX.cid, data: STATE});
     if(res.error) throw res.error;
     setSaveStatus('ok');
-  }catch(err){ setSaveStatus('off'); toast('Não foi possível salvar. Verifique a conexão.'); }
+  }catch(err){
+    // obra a mais que o plano permite (script 09): o banco recusa; recarrega o que está salvo e explica
+    if(/limite de obras do plano/i.test(String(err && err.message || ''))){ toast(traduzErro(err)); await initPersistence(); return; }
+    setSaveStatus('off'); toast('Não foi possível salvar. Verifique a conexão.');
+  }
 }
 async function loadFromCloud(){
   try{
@@ -3601,14 +3620,14 @@ function renderAuth(){
       body = (ASSIN_BLOQ.link)
         ? '<a class="btn btn-accent auth-submit assin-link" href="'+esc(ASSIN_BLOQ.link)+'" target="_blank" rel="noopener noreferrer">Abrir fatura e pagar (Pix, boleto ou cartão)</a>' +
           '<p class="assin-nota">Depois de pagar, clique em "Já paguei, verificar".</p>'
-        : '';
+        : campoPlanoBloq();
       btn = ASSIN_BLOQ.link ? '' : 'Assinar novamente';
     }else if(ehAdmin() && !canc){
       sub='O acesso da <b>'+esc(CTX.nome)+'</b> está pausado porque a mensalidade não foi paga. Seus dados estão guardados e voltam assim que o pagamento for confirmado.';
       body = (ASSIN_BLOQ && ASSIN_BLOQ.link)
         ? '<a class="btn btn-accent auth-submit assin-link" href="'+esc(ASSIN_BLOQ.link)+'" target="_blank" rel="noopener noreferrer">Abrir fatura e pagar (Pix, boleto ou cartão)</a>' +
           '<p class="assin-nota">Pix e cartão costumam liberar em poucos minutos. Boleto pode levar até 3 dias úteis. Depois de pagar, clique em "Já paguei, verificar".</p>'
-        : '';
+        : campoPlanoBloq();
       btn = (ASSIN_BLOQ && ASSIN_BLOQ.link) ? '' : 'Pagar mensalidade';
     }else if(canc){
       sub='A assinatura da <b>'+esc(CTX.nome)+'</b> foi cancelada. Os dados ficam guardados pelo prazo previsto nos '+linkDoc('termos.html','Termos de Uso')+'. Para reativar, fale com o suporte pelo e-mail paineldeobrasofc@gmail.com.';
@@ -3700,6 +3719,7 @@ function traduzErro(err){
   if(/Failed to fetch|NetworkError/i.test(m)) return 'Sem conexão com a internet.';
   if(/password/i.test(m) && /weak|short|characters|pwned|leaked/i.test(m)) return 'Senha fraca ou já vazada na internet. Escolha outra.';
   if(/limite de construtoras/i.test(m)) return 'Limite de construtoras por conta atingido.';
+  if(/limite de (usuários|obras) do plano/i.test(m)){ var lm=m.match(/limite de (usuários|obras) do plano \((\d+)\)/i); return lm ? 'Seu plano permite até '+lm[2]+' '+lm[1].toLowerCase()+'. Para mais, mude de plano no botão "Assinatura".' : m; }
   if(/Nome muito longo/.test(m)) return m;
   if(/só o administrador pode pagar/i.test(m)) return 'Só o administrador da construtora pode pagar a mensalidade.';
   if(/administrador ativo/i.test(m)) return 'A construtora precisa ter pelo menos um administrador ativo.';
@@ -3796,10 +3816,14 @@ async function afterLogin(user){
   if(TERMOS_PUBLICADOS && meta.termos_versao !== TERMOS_VERSAO){ authView='aceite'; return renderAuth(); }
   if(!CTX){ authView='nova-construtora'; return renderAuth(); }
   if(esc1.assinatura_ok === false){
-    ASSIN_BLOQ = {situacao:CTX.situacao, link:null, pelo_dono:true};
-    // cancelada pelo próprio cliente (script 08) pode assinar de novo sozinha; cancelada pelo dono, não
-    if(CTX.situacao==='cancelada' && CTX.papel==='admin'){
-      try{ var ma=await supabaseClient.rpc('minha_assinatura', {p_cid:CTX.cid}); if(!ma.error && ma.data && ma.data.cancelar_em!==undefined) ASSIN_BLOQ.pelo_dono=!!ma.data.cancelada_pelo_dono; }catch(e){}
+    ASSIN_BLOQ = {situacao:CTX.situacao, link:null, pelo_dono:true, planos:[], plano:'', uso:{}};
+    if(CTX.papel==='admin'){
+      try{ var ma=await supabaseClient.rpc('minha_assinatura', {p_cid:CTX.cid});
+        if(!ma.error && ma.data){
+          // cancelada pelo próprio cliente (script 08) pode assinar de novo sozinha; cancelada pelo dono, não
+          if(CTX.situacao==='cancelada' && ma.data.cancelar_em!==undefined) ASSIN_BLOQ.pelo_dono=!!ma.data.cancelada_pelo_dono;
+          ASSIN_BLOQ.planos=ma.data.planos||[]; ASSIN_BLOQ.plano=ma.data.plano||''; ASSIN_BLOQ.uso=ma.data.uso||{};   // script 09
+        } }catch(e){}
     }
     authView='assinatura'; return renderAuth();
   }
@@ -3828,6 +3852,18 @@ function startApp(){
   appStarted = true; tocarAtividade();
   initPersistence();
   verificarCadastroCnpj();
+  carregarPlano();
+}
+// limites do plano (script 09) só para avisar antes; quem garante o limite é o banco
+var PLANO = null;   // {nome, max_usuarios, max_obras}
+async function carregarPlano(){
+  PLANO = null;
+  try{ var r=await supabaseClient.rpc('minha_assinatura', {p_cid:CTX.cid}); if(!r.error && r.data && r.data.plano_efetivo) PLANO=r.data.plano_efetivo; }catch(e){}
+}
+function avisoLimite(tipo, qtdAtual){
+  var max = PLANO ? PLANO[tipo==='obras'?'max_obras':'max_usuarios'] : null;
+  if(max==null || qtdAtual < max) return '';
+  return 'O plano '+(PLANO.nome||'')+' permite até '+max+' '+(tipo==='obras'?(max===1?'obra':'obras'):(max===1?'usuário':'usuários'))+'. Para '+(tipo==='obras'?'cadastrar mais obras':'convidar mais pessoas')+(ehAdmin()?', mude de plano no botão "Assinatura".':', peça ao administrador para mudar de plano.');
 }
 
 async function doLogout(){
@@ -4149,20 +4185,31 @@ async function chamarFuncao(nome, corpo, msgPadrao){
   if(d.erro) throw new Error(String(d.erro).slice(0,200));
   return d;
 }
-async function pedirLinkPagamento(){
-  var d = await chamarFuncao('assinatura-checkout', {cid:CTX.cid}, 'Não foi possível gerar a cobrança agora. Tente de novo em alguns minutos.');
+async function pedirLinkPagamento(plano){
+  var corpo = {cid:CTX.cid}; if(plano) corpo.plano = plano;   // sem plano: mantém o plano que já estava
+  var d = await chamarFuncao('assinatura-checkout', corpo,'Não foi possível gerar a cobrança agora. Tente de novo em alguns minutos.');
   if(d.link && !linkAsaasOk(d.link)) throw new Error('Link de pagamento inválido.');
   return d;
 }
 async function pedirCancelamento(comReembolso){
   return chamarFuncao('assinatura-cancelar', {cid:CTX.cid, reembolso:!!comReembolso}, 'Não foi possível cancelar agora. Tente de novo em alguns minutos.');
 }
+// escolha do plano na tela de acesso pausado (script 09); planos que não cabem no uso atual ficam desativados
+function campoPlanoBloq(){
+  var pl=(ASSIN_BLOQ&&ASSIN_BLOQ.planos)||[]; if(!pl.length) return '';
+  var u=ASSIN_BLOQ.uso||{}, nUs=+u.usuarios||0, nOb=+u.obras||0;
+  function cabe(p){ return nUs<=p.max_usuarios && (p.max_obras==null || nOb<=p.max_obras); }
+  var esc0 = pl.some(function(p){ return p.codigo===ASSIN_BLOQ.plano && cabe(p); }) ? ASSIN_BLOQ.plano : ((pl.filter(cabe)[0]||{}).codigo||'');
+  return '<div class="auth-field"><label for="auth-plano">Plano</label><select id="auth-plano">' + pl.map(function(p){
+      return '<option value="'+esc(p.codigo)+'"'+(p.codigo===esc0?' selected':'')+(cabe(p)?'':' disabled')+'>'+esc(p.nome)+' — '+esc(fmtBRL(+p.valor||0))+'/mês ('+(p.max_usuarios===1?'1 usuário':'até '+p.max_usuarios+' usuários')+', '+(p.max_obras==null?'obras sem limite':'até '+p.max_obras+' obras')+')'+(cabe(p)?'':' — não cabe')+'</option>'; }).join('') +
+    '</select></div><p class="assin-nota">Hoje a construtora tem '+nUs+' usuário'+(nUs===1?'':'s')+' e '+nOb+' obra'+(nOb===1?'':'s')+'.</p>';
+}
 async function gerarLinkBloqueado(){
   if(!ehAdmin()) return;
   var b=document.getElementById('auth-btn'); if(b) b.disabled=true;
   authMsg('Gerando a cobrança…', true);
   try{
-    var d = await pedirLinkPagamento();
+    var d = await pedirLinkPagamento(val('auth-plano'));
     if(!d.link){ authMsg(d.mensagem||'Nenhuma fatura em aberto.', true); return; }
     ASSIN_BLOQ.link = d.link; renderAuth();
   }catch(e){ authMsg(e.message); if(b) b.disabled=false; }
@@ -4200,13 +4247,30 @@ function renderAssinatura(a){
   var podeCancelar = !agendado && !a.cancelada_pelo_dono && s!=='cancelada' && s!=='bloqueada' && a.cancelar_em!==undefined;
   if(agendado) txt='<b>Cancelamento agendado.</b> O acesso continua até <b>'+dtBR(a.cancelar_em)+'</b> e nenhuma nova cobrança será feita. Antes dessa data, exporte o que precisar (planilhas e PDFs).';
   if(s==='cancelada' && !a.cancelada_pelo_dono) txt='Assinatura cancelada. Para voltar a usar o painel, assine de novo: seus dados ficam guardados por 90 dias depois do fim do acesso.';
+  // escolha do plano (script 09): só aparece quando ainda dá para pagar/assinar
+  var planos = a.planos||[], uso = a.uso||{}, nUs=+uso.usuarios||0, nOb=+uso.obras||0;
+  function cabe(p){ return nUs<=p.max_usuarios && (p.max_obras==null || nOb<=p.max_obras); }
+  var mostraPlanos = planos.length && !agendado && s!=='liberada' && !(s==='cancelada' && a.cancelada_pelo_dono);
+  var escolhido = a.plano && planos.some(function(p){ return p.codigo===a.plano; }) ? a.plano : ((planos.filter(cabe)[0]||planos[0]||{}).codigo||'');
+  function limitesTxt(p){ return (p.max_usuarios===1?'1 usuário':'até '+p.max_usuarios+' usuários')+' · '+(p.max_obras==null?'obras sem limite':'até '+p.max_obras+' obras'); }
+  var blocoPlanos = mostraPlanos ? '<fieldset class="assin-planos"><legend>Plano</legend>' +
+    '<p class="assin-nota" style="margin:0 0 8px">Hoje a construtora tem <b>'+nUs+' usuário'+(nUs===1?'':'s')+'</b> (contando convites) e <b>'+nOb+' obra'+(nOb===1?'':'s')+'</b>.'+(s==='teste'?' No teste grátis você usa tudo do plano Completo; escolha o plano que vai assinar.':'')+'</p>' +
+    '<div class="assin-planos-lista">' + planos.map(function(p){ var ok=cabe(p);
+      return '<label class="assin-plano'+(ok?'':' nao-cabe')+'"><input type="radio" name="assin-plano" value="'+esc(p.codigo)+'"'+(p.codigo===escolhido?' checked':'')+(ok?'':' disabled')+'>' +
+        '<span class="ap-nome">'+esc(p.nome)+(p.codigo===a.plano?' <span class="badge badge-good">plano atual</span>':'')+'</span>' +
+        '<span class="ap-valor">'+esc(fmtBRL(+p.valor||0))+'<small> / mês</small></span>' +
+        '<span class="ap-lim">'+esc(limitesTxt(p))+'</span>' +
+        (ok?'':'<span class="ap-aviso">Não cabe: a construtora usa mais do que este plano permite.</span>') + '</label>'; }).join('') +
+    '</div></fieldset>' : '';
   var fats = (a.faturas||[]);
   var tabela = fats.length ? '<div class="usr-table"><table><thead><tr><th>Vencimento</th><th>Valor</th><th>Situação</th><th>Forma</th><th>Pago em</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody>' +
     fats.map(function(f){ var st=String(f.status||'');
       return '<tr><td>'+esc(dtBR(f.vencimento))+'</td><td>'+esc(fmtBRL(+f.valor||0))+'</td><td>'+esc(FAT_TXT[st]||st)+'</td><td>'+esc(FORMA_TXT[f.forma]||f.forma||'')+'</td><td>'+esc(dtBR(f.pago_em))+'</td>' +
         '<td style="text-align:right">'+(linkAsaasOk(f.link)?'<a href="'+esc(f.link)+'" target="_blank" rel="noopener noreferrer">'+((st==='PENDING'||st==='OVERDUE')?'Pagar':'Ver')+'</a>':'')+'</td></tr>'; }).join('') +
     '</tbody></table></div>' : '<p class="auth-sub">Nenhuma fatura ainda. A primeira é gerada quando você clicar em "Pagar mensalidade".</p>';
-  b.innerHTML = '<div class="assin-box"><div>'+sitPill(s)+'</div><div class="assin-valor">'+esc(fmtBRL(+a.valor||0))+'<span style="font-size:13px;font-weight:500;color:var(--ink-muted)"> / mês</span></div><p>'+txt+'</p>' +
+  var planoAtual = planos.filter(function(p){ return p.codigo===a.plano; })[0];
+  b.innerHTML = '<div class="assin-box"><div>'+sitPill(s)+(planoAtual?' <span class="assin-plano-atual">Plano '+esc(planoAtual.nome)+'</span>':'')+'</div><div class="assin-valor"><span id="assin-valor-num">'+esc(fmtBRL(+(planoAtual?planoAtual.valor:a.valor)||0))+'</span><span style="font-size:13px;font-weight:500;color:var(--ink-muted)"> / mês</span></div><p>'+txt+'</p>' +
+    blocoPlanos +
     (!agendado && s!=='liberada' && (s!=='cancelada' || !a.cancelada_pelo_dono) ? '<div class="assin-pagar"><button type="button" class="btn btn-accent" id="assin-pagar">'+(s==='em_dia'?'Ver fatura em aberto':(s==='cancelada'?'Assinar novamente':'Pagar mensalidade'))+'</button><span id="assin-link"></span></div>' : '') +
     (agendado && !a.reembolso_pedido_em ? '<div class="assin-pagar"><button type="button" class="btn btn-accent" id="assin-desistir">Desistir do cancelamento</button></div>' : '') +
     '<div class="auth-msg" id="assin-msg" role="status"></div>' +
@@ -4223,11 +4287,25 @@ function renderAssinatura(a){
         '<button type="button" class="btn" id="assin-cancelar-nao">Voltar</button>' +
       '</div></div>' : '');
   var pg=document.getElementById('assin-pagar');
+  var rotuloPagar = pg ? pg.textContent : '';
+  function planoMarcado(){ var x=b.querySelector('input[name="assin-plano"]:checked'); return x ? x.value : ''; }
+  function atualizaEscolha(){
+    var cod=planoMarcado(), p=planos.filter(function(x){ return x.codigo===cod; })[0];
+    if(p){ var vn=document.getElementById('assin-valor-num'); if(vn) vn.textContent=fmtBRL(+p.valor||0); }
+    if(pg) pg.textContent = (a.tem_assinatura && a.plano && cod && cod!==a.plano && s!=='cancelada') ? 'Mudar para o plano '+(p?p.nome:'') : rotuloPagar;
+  }
+  Array.prototype.forEach.call(b.querySelectorAll('input[name="assin-plano"]'), function(r){ r.onchange=atualizaEscolha; });
+  atualizaEscolha();
   if(pg) pg.onclick=async function(){
-    var m=document.getElementById('assin-msg'); pg.disabled=true; m.textContent='Gerando a cobrança…'; m.className='auth-msg ok';
+    var m=document.getElementById('assin-msg'), cod=planoMarcado();
+    if(mostraPlanos && !cod){ m.textContent='Escolha um plano.'; m.className='auth-msg err'; return; }
+    pg.disabled=true; m.textContent='Gerando a cobrança…'; m.className='auth-msg ok';
     try{
-      var d=await pedirLinkPagamento();
-      if(!d.link){ m.textContent=d.mensagem||'Nenhuma fatura em aberto.'; pg.disabled=false; return; }
+      var d=await pedirLinkPagamento(cod);
+      // atualiza a tela com o plano que ficou valendo e os limites novos
+      var r2=await supabaseClient.rpc('minha_assinatura', {p_cid:CTX.cid}); if(!r2.error && r2.data){ renderAssinatura(r2.data); carregarPlano(); }
+      m=document.getElementById('assin-msg');
+      if(!d.link){ m.textContent=d.mensagem||'Nenhuma fatura em aberto.'; m.className='auth-msg ok'; return; }
       m.textContent=''; document.getElementById('assin-link').innerHTML='<a class="btn assin-link" href="'+esc(d.link)+'" target="_blank" rel="noopener noreferrer">Abrir fatura ('+esc(dtBR(d.vencimento))+')</a>';
     }catch(e){ m.textContent=e.message; m.className='auth-msg err'; pg.disabled=false; }
   };
@@ -4300,6 +4378,17 @@ function renderDono(){
     '<div class="auth-field"><label for="cfg-teste">Dias de teste grátis</label><input id="cfg-teste" inputmode="numeric" value="'+esc(cfg.dias_teste)+'"></div>' +
     '<div class="auth-field"><label for="cfg-tol">Dias de tolerância</label><input id="cfg-tol" inputmode="numeric" value="'+esc(cfg.dias_tolerancia)+'"></div>' +
     '<button type="submit" class="btn">Salvar valores</button></form><div class="auth-msg" id="dono-msg"></div>';
+  // planos (script 09): valor e limites; obras vazio = sem limite
+  var planosDono = d.planos||[];
+  var nomePlano = {}; planosDono.forEach(function(p){ nomePlano[p.codigo]=p.nome; });
+  if(planosDono.length) form += '<h4 style="margin:14px 0 6px">Planos</h4><div class="usr-table"><table><thead><tr><th>Plano</th><th>Valor (R$)</th><th>Máx. usuários</th><th>Máx. obras</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody>' +
+    planosDono.map(function(p){ var k=esc(p.codigo);
+      return '<tr><td><b>'+esc(p.nome)+'</b></td>' +
+        '<td><input class="dono-pl" id="pl-valor-'+k+'" inputmode="decimal" aria-label="Valor do plano '+esc(p.nome)+'" value="'+esc(String(p.valor).replace('.',','))+'"></td>' +
+        '<td><input class="dono-pl" id="pl-us-'+k+'" inputmode="numeric" aria-label="Máximo de usuários do plano '+esc(p.nome)+'" value="'+esc(p.max_usuarios)+'"></td>' +
+        '<td><input class="dono-pl" id="pl-ob-'+k+'" inputmode="numeric" aria-label="Máximo de obras do plano '+esc(p.nome)+' (vazio = sem limite)" placeholder="sem limite" value="'+esc(p.max_obras==null?'':p.max_obras)+'"></td>' +
+        '<td><button type="button" class="usr-mini" data-plano-salvar="'+k+'">Salvar</button></td></tr>'; }).join('') +
+    '</tbody></table></div><p class="assin-nota">O valor novo aparece na página inicial e vale para quem assinar ou trocar de plano depois. Quem já assina continua com o valor atual. Obras em branco = sem limite.</p><div class="auth-msg" id="dono-pl-msg"></div>';
   var tabela='<div class="usr-busca"><input id="dono-q" type="search" placeholder="Pesquisar construtora, CNPJ ou e-mail" value="'+esc(DONO.busca)+'"><span class="usr-cont">'+lista.length+' construtora'+(lista.length===1?'':'s')+'</span></div>' +
     '<div class="usr-table"><table><thead><tr><th>Construtora</th><th>Administrador</th><th>Situação</th><th>Acesso até</th><th>Último pag.</th><th>Valor</th><th>Ações</th></tr></thead><tbody>' +
     (filtrada.length ? filtrada.map(function(c){
@@ -4311,7 +4400,7 @@ function renderDono(){
                (c.cancelada?'<button class="usr-mini" data-dono="reativar" data-id="'+esc(c.id)+'">Reativar</button>':'<button class="usr-mini del" data-dono="cancelar" data-id="'+esc(c.id)+'" data-nome="'+esc(c.nome)+'">Cancelar</button>');
       return '<tr><td><b>'+esc(c.nome)+'</b><span class="dono-sub">'+esc(c.cnpj?cnpjMascara(c.cnpj):'sem CNPJ')+' · '+esc(c.usuarios)+' usuário'+(+c.usuarios===1?'':'s')+'</span></td>' +
         '<td>'+esc(c.admin_email||'')+'</td><td>'+sitPill(c.situacao)+'</td><td>'+esc(dtBR(ate))+'</td><td>'+esc(dtBR(c.ultimo_pagamento))+'</td>' +
-        '<td>'+esc(fmtBRL(+c.valor||0))+'</td><td class="usr-acoes">'+ac+'</td></tr>';
+        '<td>'+esc(fmtBRL(+c.valor||0))+(c.plano?'<span class="dono-sub">'+esc(nomePlano[c.plano]||c.plano)+'</span>':(c.situacao==='teste'?'<span class="dono-sub">teste (Completo)</span>':''))+'</td><td class="usr-acoes">'+ac+'</td></tr>';
     }).join('') : '<tr><td colspan="7" style="color:var(--ink-muted);padding:16px 10px">Nenhuma construtora.</td></tr>') +
     '</tbody></table></div><p class="assin-nota">Cancelar aqui bloqueia o acesso no painel. Cancele também a assinatura no Asaas para parar de gerar cobranças. Mudanças no valor valem para as próximas assinaturas criadas.</p>';
   b.innerHTML = cards + form + tabela;
@@ -4321,6 +4410,15 @@ function renderDono(){
     var r=await supabaseClient.rpc('dono_config',{p_valor:v,p_teste:t,p_tolerancia:tl});
     if(r.error){ m.textContent=traduzErro(r.error); m.className='auth-msg err'; } else { await carregarDono(); var m2=document.getElementById('dono-msg'); if(m2){ m2.textContent='Valores salvos.'; m2.className='auth-msg ok'; } }
   };
+  Array.prototype.forEach.call(b.querySelectorAll('[data-plano-salvar]'), function(bt){ bt.onclick=async function(){
+    var k=bt.getAttribute('data-plano-salvar'), m=document.getElementById('dono-pl-msg');
+    var v=parseFloat(String(val('pl-valor-'+k)).replace(/\./g,'').replace(',','.')), us=parseInt(val('pl-us-'+k),10), obT=String(val('pl-ob-'+k)).trim(), ob=obT===''?null:parseInt(obT,10);
+    if(!(v>0) || !(us>=1&&us<=1000) || (ob!==null && !(ob>=1&&ob<=10000))){ m.textContent='Confira: valor maior que zero, usuários de 1 a 1000, obras de 1 a 10000 (ou vazio = sem limite).'; m.className='auth-msg err'; return; }
+    bt.disabled=true;
+    var r=await supabaseClient.rpc('dono_plano',{p_codigo:k, p_valor:v, p_max_usuarios:us, p_max_obras:ob});
+    if(r.error){ bt.disabled=false; m.textContent=traduzErro(r.error); m.className='auth-msg err'; return; }
+    await carregarDono(); var m2=document.getElementById('dono-pl-msg'); if(m2){ m2.textContent='Plano salvo.'; m2.className='auth-msg ok'; }
+  }; });
   var qi=document.getElementById('dono-q'); qi.oninput=function(){ DONO.busca=qi.value; renderDono(); var q2=document.getElementById('dono-q'); if(q2){ q2.focus(); q2.setSelectionRange(q2.value.length,q2.value.length); } };
   Array.prototype.forEach.call(b.querySelectorAll('[data-dono]'), function(el){ el.onclick=function(){ acaoDono(el.dataset.id, el.dataset.dono, el.dataset.nome); }; });
 }
@@ -4458,6 +4556,7 @@ async function convidar(){
   if(['admin','editor','leitor'].indexOf(papel)<0) return;
   if(!emailOk(email)) return usrMsg('Informe um e-mail válido.');
   if(zap && (zap.length<10 || zap.length>11)) return usrMsg('WhatsApp inválido. Use DDD + número.');
+  var lu=avisoLimite('usuarios', USR.lista.filter(function(u){ return u.ativo!==false; }).length); if(lu) return usrMsg(lu);
   var btn=document.getElementById('usr-add'); btn.disabled=true; usrMsg('');
   try{
     var r=await supabaseClient.from('membros').insert({construtora_id:CTX.cid, email:email, papel:papel, nome:nome||null, whatsapp:zap||null});

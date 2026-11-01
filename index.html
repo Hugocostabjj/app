@@ -3,20 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Painel de Obras · controle financeiro da obra no celular</title>
-<meta name="description" content="Lançamentos, quinzenas da equipe, materiais e saldo de cada obra num só painel, no computador ou no celular.">
+<title>Painel de Obras · controle financeiro de obras para construtoras</title>
+<meta name="description" content="Saiba se cada obra está dando lucro: orçado × gasto, quinzena da equipe, materiais, contas e fluxo de caixa num só painel, no computador ou no celular. Teste grátis.">
+<!-- Prévia do link no WhatsApp/redes. A imagem precisa de endereço completo: trocar quando mudar o domínio. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Painel de Obras">
+<meta property="og:title" content="Painel de Obras · saiba se a obra dá lucro antes dela acabar">
+<meta property="og:description" content="Orçado × gasto, quinzena da equipe, materiais, contas e fluxo de caixa de cada obra num só painel. Teste grátis.">
+<meta property="og:image" content="https://hugocostabjj.github.io/app/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Logo do Painel de Obras: prédio com guindaste sobre fundo laranja">
+<meta name="twitter:card" content="summary">
 <!-- Só para ler o valor do plano (função plano_publico). Chave PÚBLICA (publishable), nunca a service_role. -->
 <meta name="supabase-url" content="https://livaqbvyqpkfmssqllfn.supabase.co">
 <meta name="supabase-key" content="sb_publishable_7LuBukdPaWlQF7b3k1EdQQ_pV_3_S2I">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23eb6834'/%3E%3Crect x='12.5' y='47.5' width='39' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='18.75' y='23.75' width='16.25' height='23.9' rx='1.2' fill='%23fff'/%3E%3Crect x='21.25' y='26.875' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='28.125' y='26.875' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='21.25' y='33.125' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='28.125' y='33.125' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='21.25' y='39.375' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='28.125' y='39.375' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='36.9' y='32.5' width='8.75' height='15.1' rx='1.2' fill='%23fff'/%3E%3Crect x='39.1' y='35.6' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='40' y='13.75' width='1.75' height='18.8' fill='%23102338'/%3E%3Crect x='26.25' y='13.75' width='23.75' height='1.75' fill='%23102338'/%3E%3Crect x='48.1' y='15.5' width='.55' height='5.2' fill='%23102338'/%3E%3Crect x='47' y='20.6' width='2.75' height='1.9' rx='.4' fill='%23102338'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fontes hospedadas no próprio site (licença SIL OFL 1.1, ver fonts/OFL-*.txt) — nenhum dado do visitante vai para o Google */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:500 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/public-sans.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 :root{
   color-scheme:light;
   --paper:#f6f5f1; --surface:#ffffff; --concrete:#e7e5df; --line:rgba(20,24,28,.12);
-  --ink:#14181c; --ink-2:#4f575d; --ink-3:#848b91;
+  /* contraste conferido (WCAG AA): --orange = fundo de botão com texto branco (4,7:1);
+     --orange-text = laranja usado como texto/ícone sobre --orange-soft (5,2:1) */
+  --ink:#14181c; --ink-2:#4f575d; --ink-3:#686f75;
   --navy:#1c3a5e; --navy-deep:#102338; --navy-ink:#eef3f8;
-  --orange:#eb6834; --orange-deep:#c9521f; --orange-soft:#fce3d4;
+  --orange:#c84b16; --orange-deep:#a63d12; --orange-soft:#fce3d4; --orange-text:#a63d12;
   --green:#1a9a4a; --red:#d03b3b;
   --display:'Archivo',ui-sans-serif,system-ui,sans-serif;
   --body:'Public Sans',ui-sans-serif,system-ui,sans-serif;
@@ -29,14 +46,14 @@
     color-scheme:dark;
     --paper:#0f1316; --surface:#181d21; --concrete:#20262b; --line:rgba(255,255,255,.10);
     --ink:#f3f4f2; --ink-2:#c0c3bd; --ink-3:#8b9298;
-    --navy:#24425f; --navy-deep:#0b1928; --orange-soft:#3a2416;
+    --navy:#24425f; --navy-deep:#0b1928; --orange-soft:#3a2416; --orange-text:#f08a5d;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
   --paper:#0f1316; --surface:#181d21; --concrete:#20262b; --line:rgba(255,255,255,.10);
   --ink:#f3f4f2; --ink-2:#c0c3bd; --ink-3:#8b9298;
-  --navy:#24425f; --navy-deep:#0b1928; --orange-soft:#3a2416;
+  --navy:#24425f; --navy-deep:#0b1928; --orange-soft:#3a2416; --orange-text:#f08a5d;
 }
 *,*::before,*::after{box-sizing:inherit;}
 html{scroll-behavior:smooth; scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));}
@@ -46,6 +63,10 @@ a{color:inherit;}
 h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-0.015em;text-wrap:balance;}
 p{margin:0;}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px;}
+.pular{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#14181c;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.25);}
+.pular:focus{top:calc(12px + env(safe-area-inset-top,0px));}
+main:focus{outline:none;}
+.etapas ol:focus-visible{outline-color:#fff;outline-offset:-3px;}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px;}
 
 /* ---------- topo ---------- */
@@ -62,6 +83,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn-login{border-color:rgba(255,255,255,.38);color:#fff;padding:9px 18px;font-size:14.5px;}
 .btn-login:hover{background:#fff;color:var(--navy-deep);border-color:#fff;}
 .btn-login svg{width:16px;height:16px;}
+.btn-teste{background:var(--orange);color:#fff;padding:9px 18px;font-size:14.5px;}
+.btn-teste:hover{background:var(--orange-deep);}
+.top-acoes{display:flex;align-items:center;gap:10px;}
+.nav{align-items:center;}
+.nav-grupo{position:relative;}
+.nav-abre{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;font-size:14.5px;color:rgba(238,243,248,.78);cursor:pointer;}
+.nav-abre:hover,.nav-abre[aria-expanded="true"]{color:#fff;}
+.nav-abre svg{width:16px;height:16px;transition:transform .15s;}
+.nav-abre[aria-expanded="true"] svg{transform:rotate(180deg);}
+.nav-sub{display:none;position:absolute;top:calc(100% + 18px);left:-18px;width:340px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.22);padding:8px;z-index:60;}
+.nav-abre[aria-expanded="true"] + .nav-sub{display:grid;}
+.nav .nav-sub a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink);}
+.nav .nav-sub a:hover{background:var(--concrete);color:var(--ink);}
+.nav-sub b{display:block;font-size:14.5px;}
+.nav-sub span{display:block;font-size:13px;color:var(--ink-2);line-height:1.4;}
+.nav-so-celular{display:none;}
+.nav-hamburguer{display:none;flex-direction:column;justify-content:center;gap:4px;width:42px;height:40px;border-radius:10px;border:1.5px solid rgba(255,255,255,.38);background:transparent;cursor:pointer;padding:0 10px;}
+.nav-hamburguer span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;transition:transform .15s, opacity .15s;}
+.nav-hamburguer[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.nav-hamburguer[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.nav-hamburguer[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
 .btn-main{background:var(--orange);color:#fff;}
 .btn-main:hover{background:var(--orange-deep);}
 .btn-ghost{border-color:var(--line);color:var(--ink);background:var(--surface);}
@@ -74,7 +116,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-top:64px;padding-bottom:0;}
 .hero-copy{padding-bottom:72px;}
-.hero h1{font-size:clamp(40px,5.6vw,72px);line-height:.98;font-weight:900;font-stretch:88%;color:#fff;max-width:12ch;}
+.hero h1{font-size:clamp(40px,5.6vw,72px);line-height:.98;font-weight:900;font-stretch:88%;color:#fff;max-width:14ch;}
 .hero-lead{margin-top:22px;font-size:18.5px;color:rgba(238,243,248,.8);max-width:44ch;}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;}
 .hero-cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);}
@@ -112,7 +154,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .palma-art svg{width:min(380px,100%);height:auto;}
 .lista{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px;}
 .lista li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;}
-.lista .ic{width:40px;height:40px;border-radius:10px;background:var(--orange-soft);display:grid;place-items:center;color:var(--orange-deep);}
+.lista .ic{width:40px;height:40px;border-radius:10px;background:var(--orange-soft);display:grid;place-items:center;color:var(--orange-text);}
 .lista .ic svg{width:22px;height:22px;}
 .lista b{display:block;font-size:16.5px;}
 .lista span{color:var(--ink-2);font-size:15.5px;}
@@ -125,6 +167,46 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .papel h3{font-size:20px;font-weight:800;}
 .papel p{margin-top:6px;color:var(--ink-2);font-size:15.5px;}
 
+/* antes × depois */
+.ad-lista{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+.ad-lista li{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch;}
+.ad-antes,.ad-depois{border-radius:14px;padding:16px 20px;}
+.ad-antes{background:var(--concrete);color:var(--ink-2);}
+.ad-depois{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--orange);}
+.ad-depois p{font-weight:600;color:var(--ink);}
+.ad-rot{display:block;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);margin-bottom:2px;}
+.ad-depois .ad-rot{color:var(--orange-text);}
+.ad-seta{display:grid;place-items:center;color:var(--orange-text);}
+.ad-seta svg{width:22px;height:22px;}
+
+/* mais recursos (cartões pequenos) */
+.mais-titulo{font-size:22px;font-weight:800;margin:56px 0 20px;}
+.mais{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.mais li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px;}
+.mais .ic{width:40px;height:40px;border-radius:10px;background:var(--orange-soft);color:var(--orange-text);display:grid;place-items:center;margin-bottom:14px;}
+.mais .ic svg{width:22px;height:22px;}
+.mais h4{font-family:var(--display);font-size:17.5px;font-weight:800;margin:0;}
+.mais p{margin-top:6px;color:var(--ink-2);font-size:15px;}
+
+/* perguntas frequentes */
+.faq{display:grid;gap:10px;max-width:820px;}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 22px;font-weight:700;font-size:16.5px;position:relative;border-radius:14px;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"";position:absolute;right:24px;top:50%;width:9px;height:9px;border-right:2px solid var(--orange-text);border-bottom:2px solid var(--orange-text);transform:translateY(-70%) rotate(45deg);transition:transform .15s;}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg);}
+.faq details p{padding:0 22px 20px;color:var(--ink-2);}
+.faq-mais{margin-top:22px;color:var(--ink-2);}
+.faq-mais a{color:var(--orange-text);font-weight:700;}
+@media (max-width:960px){ .mais{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:720px){
+  .mais{grid-template-columns:1fr;}
+  .ad-lista{gap:18px;}
+  .ad-lista li{grid-template-columns:1fr;}
+  .ad-seta{height:28px;}
+  .ad-seta svg{transform:rotate(90deg);}
+}
+
 /* passos */
 .passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:p;}
 .passo{border-top:3px solid var(--navy);padding-top:22px;}
@@ -132,6 +214,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .passo h3{font-size:21px;font-weight:800;margin-top:12px;}
 .passo p{margin-top:6px;color:var(--ink-2);}
 
+/* 3 planos */
+.planos-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;}
+.plano-op{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;position:relative;}
+.plano-op h3{font-size:24px;font-weight:850;}
+.plano-para{margin-top:6px;color:var(--ink-2);font-size:15px;min-height:3em;}
+.plano-op .plano-preco{color:var(--ink);margin-top:18px;}
+.plano-op .plano-preco b{font-size:clamp(38px,4vw,48px);}
+.plano-op .plano-preco span{color:var(--ink-3);}
+.plano-limites{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px;font-size:15.5px;}
+.plano-limites li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;}
+.plano-limites svg{width:20px;height:20px;margin-top:2px;color:var(--orange-text);}
+.plano-op .btn{margin-top:auto;width:100%;}
+.plano-op .plano-selo{position:absolute;top:-14px;left:28px;}
+.plano-destaque{background:var(--navy-deep);color:var(--navy-ink);border-color:var(--navy-deep);box-shadow:0 18px 40px rgba(16,35,56,.25);}
+.plano-destaque h3,.plano-destaque .plano-preco{color:#fff;}
+.plano-destaque .plano-para,.plano-destaque .plano-preco span{color:rgba(238,243,248,.75);}
+.plano-destaque .plano-limites svg{color:#f08a5d;}
+.planos-obs{margin:18px 0 40px;color:var(--ink-2);font-size:14.5px;max-width:80ch;}
 /* plano e preço */
 .plano{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:22px;align-items:stretch;}
 .plano-card{background:var(--navy-deep);color:var(--navy-ink);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:34px 32px;position:relative;overflow:hidden;display:flex;flex-direction:column;}
@@ -154,7 +254,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .linha-tempo h3{font-size:20px;font-weight:800;margin-bottom:20px;}
 .marco{display:grid;grid-template-columns:44px 1fr;gap:16px;position:relative;padding-bottom:22px;}
 .marco:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;border-left:2px dashed var(--line);}
-.marco .bola{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:15px;background:var(--orange-soft);color:var(--orange-deep);}
+.marco .bola{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:15px;background:var(--orange-soft);color:var(--orange-text);}
 .marco b{display:block;font-size:16.5px;}
 .marco span{color:var(--ink-2);font-size:15px;}
 
@@ -169,9 +269,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 footer{padding:40px 0 48px;color:var(--ink-3);font-size:14px;}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
 footer a{color:var(--ink-2);}
+.rodape-empresa{display:flex;flex-direction:column;gap:4px;max-width:60ch;}
+.rodape-links{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-start;}
+.aviso-cookies{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;max-width:760px;margin:0 auto;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.18);
+  padding:16px 18px;display:flex;gap:16px;align-items:center;font-size:14.5px;line-height:1.5;}
+.aviso-cookies[hidden]{display:none;}
+.aviso-cookies a{color:var(--orange-text);font-weight:600;}
+.aviso-cookies .btn{padding:10px 18px;flex-shrink:0;}
+@media (max-width:560px){ .aviso-cookies{flex-direction:column;align-items:stretch;} }
 
 @media (max-width:960px){
-  .nav{display:none;}
+  /* celular/tablet: menu vira painel aberto pelo botão ☰ */
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--navy-deep);border-top:1px solid rgba(255,255,255,.1);padding:8px 16px 16px;box-shadow:0 18px 30px rgba(0,0,0,.3);max-height:calc(100vh - 68px);overflow:auto;}
+  .nav.aberto{display:flex;}
+  .nav > a,.nav-abre{padding:13px 4px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.08);width:100%;justify-content:space-between;}
+  .nav-sub{position:static;width:auto;box-shadow:none;border:0;background:rgba(255,255,255,.05);margin:6px 0;}
+  .nav .nav-sub a{color:#fff;}
+  .nav .nav-sub a:hover{background:rgba(255,255,255,.08);color:#fff;}
+  .nav-sub span{color:rgba(238,243,248,.7);}
+  .nav-so-celular{display:block;}
+  .nav-hamburguer{display:flex;}
+  .top .btn-login{display:none;}
   .hero .wrap{grid-template-columns:1fr;padding-top:44px;}
   .hero-copy{padding-bottom:8px;}
   .etapas ol{grid-template-columns:repeat(5,auto);overflow-x:auto;gap:22px;}
@@ -179,6 +298,8 @@ footer a{color:var(--ink-2);}
   .palma .wrap{grid-template-columns:1fr;gap:40px;}
   .palma-art{order:2;}
   .plano{grid-template-columns:1fr;}
+  .planos-grade{grid-template-columns:1fr;gap:28px;max-width:520px;}
+  .plano-para{min-height:0;}
   .final{grid-template-columns:1fr;padding:40px 28px;}
 }
 @media (max-width:720px){
@@ -188,8 +309,10 @@ footer a{color:var(--ink-2);}
   .papel + .papel{border-left:none;border-top:1px solid var(--line);}
   .plano-card{padding:28px 22px;}
   .linha-tempo{padding:24px 20px 6px;}
-  .top .wrap{gap:12px;}
-  .logo b{font-size:15.5px;}
+  .top .wrap{gap:10px;}
+  .logo b{font-size:15.5px;white-space:nowrap;}
+  .btn-teste{white-space:nowrap;padding:8px 12px;font-size:13.5px;}
+  .top-acoes{gap:8px;}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} .anim{animation:none !important;} }
 @keyframes iça{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
@@ -253,7 +376,7 @@ footer a{color:var(--ink-2);}
 <style>.logo-mark{font-size:0 !important;color:transparent !important;background:#eb6834 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23eb6834'/%3E%3Crect x='12.5' y='47.5' width='39' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='18.75' y='23.75' width='16.25' height='23.9' rx='1.2' fill='%23fff'/%3E%3Crect x='21.25' y='26.875' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='28.125' y='26.875' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='21.25' y='33.125' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='28.125' y='33.125' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='21.25' y='39.375' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='28.125' y='39.375' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='36.9' y='32.5' width='8.75' height='15.1' rx='1.2' fill='%23fff'/%3E%3Crect x='39.1' y='35.6' width='4.4' height='3.75' rx='.5' fill='%23eb6834'/%3E%3Crect x='40' y='13.75' width='1.75' height='18.8' fill='%23102338'/%3E%3Crect x='26.25' y='13.75' width='23.75' height='1.75' fill='%23102338'/%3E%3Crect x='48.1' y='15.5' width='.55' height='5.2' fill='%23102338'/%3E%3Crect x='47' y='20.6' width='2.75' height='1.9' rx='.4' fill='%23102338'/%3E%3C/svg%3E") center/100% 100% no-repeat !important;overflow:hidden;}</style>
 </head>
 <body>
-
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <div class="elevador" aria-hidden="true">
   <div class="elev-torre"></div>
@@ -278,27 +401,39 @@ footer a{color:var(--ink-2);}
 </div>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#"><span class="logo-mark">O</span><b>Painel de Obras</b></a>
-    <nav class="nav" aria-label="Seções">
-      <a href="#recursos">Recursos</a>
-      <a href="#celular">No celular</a>
-      <a href="#equipe">Equipe</a>
+    <a class="logo" href="#" aria-label="Painel de Obras — voltar ao início da página"><span class="logo-mark" aria-hidden="true">O</span><b>Painel de Obras</b></a>
+    <nav class="nav" id="menu-site" aria-label="Menu principal">
+      <div class="nav-grupo">
+        <button type="button" class="nav-abre" aria-expanded="false" aria-controls="sub-solucoes">Soluções <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-sub" id="sub-solucoes">
+          <a href="#recursos"><b>Financeiro da obra</b><span>Receitas, despesas, contas a pagar e saldo de cada obra</span></a>
+          <a href="#celular"><b>No canteiro, pelo celular</b><span>Lance na hora, sem instalar nada</span></a>
+          <a href="#equipe"><b>Equipe e permissões</b><span>Quem edita e quem só acompanha</span></a>
+          <a href="#planos"><b>Para cada tamanho de empresa</b><span>Do construtor autônomo à construtora com várias obras</span></a>
+        </div>
+      </div>
       <a href="#planos">Planos</a>
       <a href="#comecar">Como começar</a>
+      <a href="ajuda.html">Ajuda</a>
+      <a class="nav-so-celular" href="painel-de-obras.html">Entrar</a>
     </nav>
-    <a class="btn btn-login" href="painel-de-obras.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
-      Entrar
-    </a>
+    <div class="top-acoes">
+      <a class="btn btn-login" href="painel-de-obras.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+        Entrar
+      </a>
+      <a class="btn btn-teste" href="painel-de-obras.html#criar-conta">Teste grátis</a>
+      <button type="button" class="nav-hamburguer" aria-expanded="false" aria-controls="menu-site" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <h1>A obra inteira na palma da mão.</h1>
-      <p class="hero-lead">Receitas, despesas, diárias da equipe e compras de material de cada obra num só lugar. Lance no canteiro pelo celular e acompanhe o saldo em tempo real.</p>
+      <h1>Saiba se a obra dá lucro antes dela acabar.</h1>
+      <p class="hero-lead">Orçado × gasto, quinzena da equipe, materiais e contas de cada obra num só painel. Lance no canteiro pelo celular e acompanhe o lucro projetado enquanto a obra acontece.</p>
       <div class="hero-cta">
         <a class="btn btn-main" href="painel-de-obras.html#criar-conta">Criar conta da construtora</a>
         <a class="btn btn-ghost" href="#recursos">Ver o que o painel faz</a>
@@ -388,8 +523,8 @@ footer a{color:var(--ink-2);}
   </div>
 </section>
 
-<div class="etapas" aria-label="Acompanhe todas as etapas da obra">
-  <ol>
+<div class="etapas">
+  <ol tabindex="0" aria-label="Etapas da obra que o painel acompanha">
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 20v-5h14v5M8 15v-4h8v4"/></svg>Fundação</li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V5M19 21V5M3 9h18M3 15h18"/></svg>Estrutura</li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h8v4H3zM13 6h8v4h-8zM7 10h8v4H7zM3 14h8v4H3zM13 14h8v4h-8z"/></svg>Alvenaria</li>
@@ -398,11 +533,27 @@ footer a{color:var(--ink-2);}
   </ol>
 </div>
 
-<section class="sec" id="recursos">
+<section class="sec" id="antes-depois">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Tudo o que a obra gasta e recebe, organizado sozinho</h2>
-      <p>Você lança uma vez e o painel calcula o resto: saldo, quanto já foi do orçamento e o que ainda falta comprar.</p>
+      <h2>Do caderno ao painel</h2>
+      <p>O que muda no dia a dia da construtora quando cada gasto da obra entra no painel.</p>
+    </div>
+    <ul class="ad-lista">
+      <li><div class="ad-antes"><span class="ad-rot">Hoje</span><p>A nota fiscal fica perdida no grupo do WhatsApp.</p></div><span class="ad-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ad-depois"><span class="ad-rot">Com o Painel de Obras</span><p>Lançou no celular, já está no extrato da obra.</p></div></li>
+      <li><div class="ad-antes"><span class="ad-rot">Hoje</span><p>O lucro só aparece quando a obra acaba.</p></div><span class="ad-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ad-depois"><span class="ad-rot">Com o Painel de Obras</span><p>Orçado × gasto e lucro projetado sempre que você abrir.</p></div></li>
+      <li><div class="ad-antes"><span class="ad-rot">Hoje</span><p>Conta vencida que ninguém viu.</p></div><span class="ad-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ad-depois"><span class="ad-rot">Com o Painel de Obras</span><p>Aviso de contas vencidas logo na entrada, com o nome da obra.</p></div></li>
+      <li><div class="ad-antes"><span class="ad-rot">Hoje</span><p>Quinzena da equipe calculada no caderno.</p></div><span class="ad-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ad-depois"><span class="ad-rot">Com o Painel de Obras</span><p>Quinzena somada sozinha; marcou paga, a despesa já entra no extrato.</p></div></li>
+      <li><div class="ad-antes"><span class="ad-rot">Hoje</span><p>O aperto de caixa chega de surpresa.</p></div><span class="ad-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ad-depois"><span class="ad-rot">Com o Painel de Obras</span><p>Fluxo de caixa dos próximos 6 meses, com aviso antes do saldo ficar negativo.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="recursos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cada real da obra no lugar certo</h2>
+      <p>Você lança uma vez e o painel faz as contas: saldo, quanto já foi do orçamento, lucro projetado e o que ainda falta pagar.</p>
     </div>
     <div class="recursos">
 
@@ -420,7 +571,7 @@ footer a{color:var(--ink-2);}
             </g>
           </svg>
         </div>
-        <div class="txt"><h3>Lançamentos financeiros</h3><p>Receitas e despesas por obra, com quem pagou, data e categoria. Importe da planilha ou lance na hora pelo celular.</p></div>
+        <div class="txt"><h3>Lançamentos financeiros</h3><p>Receitas e despesas por obra, com data, categoria, etapa, nota fiscal e forma de pagamento. Importe da planilha ou lance na hora pelo celular.</p></div>
       </article>
 
       <article class="recurso">
@@ -440,7 +591,7 @@ footer a{color:var(--ink-2);}
             </g>
           </svg>
         </div>
-        <div class="txt"><h3>Quinzenas da equipe</h3><p>Marque diária ou contrato de cada pedreiro e ajudante no dia. O total da quinzena, das quentinhas e o PDF para pagamento saem prontos.</p></div>
+        <div class="txt"><h3>Quinzenas da equipe</h3><p>Marque diária ou contrato de cada pedreiro e ajudante no dia. O total da quinzena, das quentinhas e o PDF saem prontos e, ao marcar como paga, a despesa já entra no extrato.</p></div>
       </article>
 
       <article class="recurso">
@@ -462,7 +613,7 @@ footer a{color:var(--ink-2);}
             </g>
           </svg>
         </div>
-        <div class="txt"><h3>Materiais: orçado x comprado</h3><p>Monte a lista de materiais com o valor estimado e marque o que já foi comprado. A barra mostra quanto do orçamento de material já foi usado.</p></div>
+        <div class="txt"><h3>Materiais: orçado × comprado</h3><p>Lista com quantidade, preço e fornecedor. Marcou como comprado, o valor pago já vai para o extrato, e a barra mostra quanto do orçamento de material foi usado.</p></div>
       </article>
 
       <article class="recurso">
@@ -481,6 +632,16 @@ footer a{color:var(--ink-2);}
       </article>
 
     </div>
+
+    <h3 class="mais-titulo">E mais, para quem toca várias obras</h3>
+    <ul class="mais">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span><h4>Todas as obras numa tela</h4><p>Um cartão para cada obra, os totais da empresa e o aviso das contas vencidas, com o nome da obra.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9M4 12h13M4 18h6"/><path d="M15 6h5M19 12h1M12 18h8" opacity=".45"/></svg></span><h4>Etapas e cronograma</h4><p>Andamento físico, previsto e financeiro de cada etapa, com aviso quando uma etapa atrasa.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 2 4-6"/><path d="M17 7h3v3"/></svg></span><h4>Fluxo de caixa</h4><p>Os próximos 6 meses a partir do saldo, com as contas em aberto e aviso se o caixa for ficar negativo.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h4>Calendário de contas</h4><p>Contas a pagar e a receber por dia de vencimento, de todas as obras ou de uma só.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg></span><h4>Relatórios</h4><p>Quanto foi pago a cada fornecedor e a cada funcionário no período, pronto para exportar.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><h4>Desfazer e histórico</h4><p>Apagou sem querer? Desfaça na hora. O administrador ainda pode voltar uma versão anterior dos dados.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -520,12 +681,12 @@ footer a{color:var(--ink-2);}
     <div>
       <div class="sec-head" style="margin-bottom:0">
         <h2>Lance a despesa no canteiro, antes que o papel se perca</h2>
-        <p>O painel abre no navegador do celular. Quem está na obra registra a compra na hora, e quem está no escritório já vê o saldo atualizado.</p>
+        <p>O painel abre no navegador do celular. Quem está na obra registra a compra na hora, e quem está no escritório vê o saldo atualizado ao abrir ou recarregar o painel.</p>
       </div>
       <ul class="lista">
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>Feito para a tela do celular</b><span>Botões grandes, formulários curtos e leitura fácil no sol do canteiro.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>Feito para a tela do celular</b><span>Botões grandes, menu próprio e listas em cartões. Dá para pôr o atalho na tela inicial e abrir como um aplicativo.</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 17.6A5 5 0 0 0 18 8h-1.3A8 8 0 1 0 4 16.3"/><path d="M12 12v9M8 17l4 4 4-4"/></svg></span><div><b>Dados salvos na nuvem</b><span>Troque de aparelho ou perca o celular: as informações continuam lá.</span></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span><div><b>Visão geral de cada obra</b><span>Saldo, orçado x executado por categoria e o que falta pagar, num relance.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span><div><b>Visão geral de cada obra</b><span>Saldo, orçado × executado por categoria, lucro projetado e o que falta pagar, num relance.</span></div></li>
       </ul>
     </div>
   </div>
@@ -557,21 +718,57 @@ footer a{color:var(--ink-2);}
 <section class="sec" id="planos" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Um plano só, com tudo incluso</h2>
-      <p>Comece com <b data-plano="teste">7 dias</b> grátis, sem cadastrar cartão. Gostou? Continue por uma mensalidade fixa por construtora, sem cobrança por obra ou por usuário.</p>
+      <h2>Um plano para cada tamanho de empresa</h2>
+      <p>Todos os planos têm <b>todas as funções</b> do painel. O que muda é quantas pessoas usam e quantas obras você cadastra. Teste <b data-plano="teste">7 dias</b> grátis, sem cartão, e escolha o plano só na hora de assinar.</p>
     </div>
+    <div class="planos-grade">
+      <article class="plano-op" data-codigo="basico">
+        <h3 data-pl="nome">Básico</h3>
+        <p class="plano-para" data-pl="publico">Para o construtor ou engenheiro que toca as próprias obras</p>
+        <div class="plano-preco"><b data-pl="valor">R$ 59,90</b><span>/ mês</span></div>
+        <ul class="plano-limites">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-pl="usuarios">1 usuário</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-pl="obras">Até 3 obras</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todas as funções do painel</li>
+        </ul>
+        <a class="btn btn-main" href="painel-de-obras.html#criar-conta">Testar grátis</a>
+      </article>
+      <article class="plano-op plano-destaque" data-codigo="intermediario">
+        <span class="plano-selo">Recomendado</span>
+        <h3 data-pl="nome">Intermediário</h3>
+        <p class="plano-para" data-pl="publico">Para a construtora pequena, com escritório e mestre de obras</p>
+        <div class="plano-preco"><b data-pl="valor">R$ 119,90</b><span>/ mês</span></div>
+        <ul class="plano-limites">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-pl="usuarios">Até 5 usuários</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-pl="obras">Até 15 obras</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todas as funções do painel</li>
+        </ul>
+        <a class="btn btn-main" href="painel-de-obras.html#criar-conta">Testar grátis</a>
+      </article>
+      <article class="plano-op" data-codigo="completo">
+        <h3 data-pl="nome">Completo</h3>
+        <p class="plano-para" data-pl="publico">Para a construtora com várias obras e equipe maior</p>
+        <div class="plano-preco"><b data-pl="valor">R$ 229,90</b><span>/ mês</span></div>
+        <ul class="plano-limites">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-pl="usuarios">Até 15 usuários</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-pl="obras">Obras sem limite</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todas as funções do painel</li>
+        </ul>
+        <a class="btn btn-main" href="painel-de-obras.html#criar-conta">Testar grátis</a>
+      </article>
+    </div>
+    <p class="planos-obs">Usuário é cada pessoa com acesso ao painel (administrador, edição ou visualização), contando convites ainda não aceitos. Cresceu? Troque de plano quando quiser, na tela "Assinatura" do painel.</p>
     <div class="plano">
       <div class="plano-card">
         <span class="plano-selo"><span data-plano="teste">7 dias</span> grátis</span>
-        <h3>Painel de Obras completo</h3>
-        <div class="plano-preco"><b data-plano="valor">R$ 99,90</b><span>/ mês por construtora</span></div>
+        <h3>Em todos os planos</h3>
         <p class="plano-sub">Pague por Pix, boleto ou cartão. A fatura chega todo mês por e-mail.</p>
         <ul class="plano-inclui">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Obras sem limite, com lançamentos, contas a pagar e receber e calendário</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Usuários sem limite, com permissão de edição ou só visualização</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mão de obra, quentinhas, materiais e arquivos de cada obra</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Relatórios em PDF e planilha, no computador e no celular</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dados guardados na nuvem, com histórico de versões</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lançamentos, contas a pagar e receber e calendário de contas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Painel da construtora com todas as obras, fluxo de caixa e relatórios</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Etapas da obra, mão de obra, quentinhas, materiais e arquivos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Permissão de edição ou só visualização para cada pessoa da equipe</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dados guardados na nuvem, com cópia automática das últimas alterações</li>
         </ul>
         <a class="btn btn-main" href="painel-de-obras.html#criar-conta">Começar <span data-plano="teste">7 dias</span> grátis</a>
         <p class="plano-obs">Não precisa de cartão para testar.</p>
@@ -580,8 +777,8 @@ footer a{color:var(--ink-2);}
         <h3>Como funciona a assinatura</h3>
         <div class="marco"><span class="bola">1</span><div><b>Crie a conta e cadastre a construtora</b><span>Informe o CNPJ e o painel já vem com os dados da Receita. O teste grátis começa na hora.</span></div></div>
         <div class="marco"><span class="bola">2</span><div><b>Use tudo por <span data-plano="teste">7 dias</span>, sem pagar nada</b><span>Cadastre obras, convide a equipe e lance as despesas. Nenhuma função fica bloqueada no teste.</span></div></div>
-        <div class="marco"><span class="bola">3</span><div><b>Pague a primeira mensalidade quando quiser continuar</b><span>No botão "Assinatura", o administrador gera a fatura e escolhe Pix, boleto ou cartão. Pix e cartão liberam em minutos.</span></div></div>
-        <div class="marco"><span class="bola">4</span><div><b>Depois, a mensalidade é automática</b><span>Todo mês chega uma nova fatura por e-mail. Se atrasar, ainda há <span data-plano="tol">3 dias</span> de tolerância. Depois disso o acesso fica pausado, mas os dados continuam guardados e voltam assim que o pagamento é confirmado.</span></div></div>
+        <div class="marco"><span class="bola">3</span><div><b>Escolha o plano e pague a primeira mensalidade</b><span>No botão "Assinatura", o administrador escolhe o plano, gera a fatura e paga por Pix, boleto ou cartão. Pix e cartão costumam ser confirmados em poucos minutos; boleto pode levar até 3 dias úteis.</span></div></div>
+        <div class="marco"><span class="bola">4</span><div><b>Depois, a mensalidade é automática</b><span>Todo mês chega uma nova fatura por e-mail. Se atrasar, ainda há <span data-plano="tol">3 dias</span> de tolerância. Depois disso o acesso fica pausado, mas os dados continuam guardados e voltam assim que o pagamento é confirmado. Cancele quando quiser; os prazos estão nos <a href="termos.html">Termos de Uso</a>.</span></div></div>
       </div>
     </div>
   </div>
@@ -591,10 +788,25 @@ footer a{color:var(--ink-2);}
   <div class="wrap">
     <div class="sec-head"><h2>Comece em três passos</h2></div>
     <div class="passos">
-      <div class="passo"><div class="n">1</div><h3>Crie a conta da construtora</h3><p>Cadastre e-mail e senha e confirme com o código que chega no seu e-mail.</p></div>
+      <div class="passo"><div class="n">1</div><h3>Crie a conta da construtora</h3><p>Cadastre e-mail e senha, confirme com o código que chega no e-mail e informe o CNPJ: os dados da empresa vêm da Receita.</p></div>
       <div class="passo"><div class="n">2</div><h3>Cadastre a primeira obra</h3><p>Informe o cliente, o endereço e o orçamento. O painel começa vazio e organizado.</p></div>
       <div class="passo"><div class="n">3</div><h3>Convide quem trabalha com você</h3><p>Mande o convite por e-mail e escolha se a pessoa pode editar ou só visualizar.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="duvidas" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Precisa instalar alguma coisa?</summary><p>Não. O painel abre no navegador do computador, do tablet ou do celular. Se quiser, no celular dá para adicionar o atalho à tela inicial e abrir como um aplicativo.</p></details>
+      <details><summary>Funciona no celular?</summary><p>Sim. A tela se ajusta ao celular, com menu próprio e listas em cartões, para lançar a despesa ali mesmo no canteiro.</p></details>
+      <details><summary>Preciso de cartão de crédito para testar?</summary><p>Não. Você cria a conta e usa grátis durante o teste (<span data-plano="teste">7 dias</span>). Para continuar depois, o administrador assina pelo próprio painel.</p></details>
+      <details><summary>Posso dar acesso ao mestre de obras sem ele mexer em tudo?</summary><p>Sim. O administrador convida por e-mail e escolhe a permissão: edição (lança e altera) ou visualização (só acompanha). Também pode inativar o acesso quando a pessoa sair da empresa.</p></details>
+      <details><summary>Consigo mandar os lançamentos para o contador?</summary><p>Sim. Lançamentos, contas e relatórios podem ser exportados em planilha, já com os filtros que você escolheu.</p></details>
+      <details><summary>Onde ficam os dados das minhas obras?</summary><p>Num banco de dados na nuvem, com regras no próprio banco que impedem uma construtora de ver os dados de outra. Nada das obras fica guardado no aparelho: se perder o celular, é só entrar de novo em outro.</p></details>
+    </div>
+    <p class="faq-mais">Tem outra dúvida? <a href="ajuda.html">Veja a Central de Ajuda</a>.</p>
   </div>
 </section>
 
@@ -602,8 +814,8 @@ footer a{color:var(--ink-2);}
   <div class="wrap">
     <div class="final">
       <div>
-        <h2>Sua próxima obra já pode começar organizada</h2>
-        <p>Crie a conta agora ou entre com o acesso que você recebeu por e-mail.</p>
+        <h2>Sua próxima obra pode começar com o lucro à vista</h2>
+        <p>Crie a conta da construtora em poucos minutos e faça o teste grátis. Já recebeu um convite por e-mail? É só entrar.</p>
       </div>
       <div class="acoes">
         <a class="btn btn-main" href="painel-de-obras.html#criar-conta">Criar conta</a>
@@ -669,11 +881,36 @@ footer a{color:var(--ink-2);}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="ano"></span> Painel de Obras</span>
-    <a href="painel-de-obras.html">Acessar o painel</a>
+    <div class="rodape-empresa">
+      <span>© <span id="ano"></span> Painel de Obras</span>
+      <span>⟦RAZÃO SOCIAL OU NOME DO VENDEDOR⟧ · CNPJ ⟦CNPJ⟧ · ⟦ENDEREÇO COMPLETO⟧ · ⟦E-MAIL DE CONTATO⟧</span>
+    </div>
+    <nav class="rodape-links" aria-label="Documentos legais">
+      <a href="ajuda.html">Central de Ajuda</a>
+      <a href="termos.html">Termos de Uso</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="reembolso.html">Política de Reembolso</a>
+      <a href="painel-de-obras.html">Acessar o painel</a>
+    </nav>
   </div>
 </footer>
+
+<div class="aviso-cookies" id="aviso-cookies" role="region" aria-label="Aviso sobre cookies" hidden>
+  <p>Este site <b>não usa cookies</b> de publicidade nem de rastreamento. Guardamos no seu navegador só o necessário para o login funcionar e a sua preferência de tema. <a href="privacidade.html#armazenamento">Saiba mais</a></p>
+  <button type="button" class="btn btn-main" id="aviso-cookies-ok">Entendi</button>
+</div>
 <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
+<script>
+/* Aviso de cookies (só informativo: o site não usa cookies de rastreamento, então não há nada para "recusar").
+   A lembrança de que a pessoa já viu o aviso fica no próprio navegador (localStorage). */
+(function(){
+  var box=document.getElementById('aviso-cookies'), ok=document.getElementById('aviso-cookies-ok'); if(!box||!ok) return;
+  var visto=false; try{ visto = localStorage.getItem('aviso-cookies-v1')==='ok'; }catch(e){}
+  if(visto) return;
+  box.hidden=false;
+  ok.addEventListener('click', function(){ box.hidden=true; try{ localStorage.setItem('aviso-cookies-v1','ok'); }catch(e){} });
+})();
+</script>
 <script>
 /* Valor da mensalidade, dias de teste e de tolerância: vêm do banco (botão "Dono" do painel).
    Se a consulta falhar, ficam os valores escritos no HTML. */
@@ -691,8 +928,35 @@ footer a{color:var(--ink-2);}
       if(isFinite(v) && v>0) poe('valor', v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}));
       if(t>=1 && t<=90) poe('teste', dias(t));
       if(tl>=0 && tl<=30) poe('tol', dias(tl));
+      // 3 planos (script 09): valor e limites de cada cartão; o que não vier fica como está no HTML
+      if(Array.isArray(p.planos)) p.planos.forEach(function(pl){
+        if(!pl || !/^[a-z_]{2,30}$/.test(String(pl.codigo||''))) return;
+        var card=document.querySelector('.plano-op[data-codigo="'+pl.codigo+'"]'); if(!card) return;
+        function campo(k, txt){ var el=card.querySelector('[data-pl="'+k+'"]'); if(el && txt) el.textContent=txt; }
+        var vv=Number(pl.valor), us=parseInt(pl.max_usuarios,10), ob=pl.max_obras==null?null:parseInt(pl.max_obras,10);
+        campo('nome', String(pl.nome||'').slice(0,40));
+        campo('publico', String(pl.publico||'').slice(0,140));
+        if(isFinite(vv) && vv>0) campo('valor', vv.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}));
+        if(us>=1) campo('usuarios', us===1 ? '1 usuário' : 'Até '+us+' usuários');
+        campo('obras', ob===null ? 'Obras sem limite' : (ob>=1 ? 'Até '+ob+(ob===1?' obra':' obras') : ''));
+      });
     })
     .catch(function(){});
+})();
+</script>
+<script>
+/* Menu do topo: "Soluções" abre a lista; no celular o botão ☰ abre o menu inteiro. Esc e clique fora fecham. */
+(function(){
+  var nav=document.getElementById('menu-site'), ham=document.querySelector('.nav-hamburguer'), sub=document.querySelector('.nav-abre');
+  if(!nav) return;
+  function fechaSub(){ if(sub) sub.setAttribute('aria-expanded','false'); }
+  function fechaMenu(){ nav.classList.remove('aberto'); if(ham){ ham.setAttribute('aria-expanded','false'); ham.setAttribute('aria-label','Abrir menu'); } }
+  if(sub) sub.addEventListener('click', function(e){ e.stopPropagation(); sub.setAttribute('aria-expanded', sub.getAttribute('aria-expanded')==='true'?'false':'true'); });
+  if(ham) ham.addEventListener('click', function(e){ e.stopPropagation(); var abre=!nav.classList.contains('aberto');
+    nav.classList.toggle('aberto', abre); ham.setAttribute('aria-expanded', String(abre)); ham.setAttribute('aria-label', abre?'Fechar menu':'Abrir menu'); if(!abre) fechaSub(); });
+  nav.addEventListener('click', function(e){ if(e.target.closest('a')){ fechaSub(); fechaMenu(); } });
+  document.addEventListener('click', function(e){ if(!e.target.closest('#menu-site')){ fechaSub(); fechaMenu(); } });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ var volta = (sub && sub.getAttribute('aria-expanded')==='true') ? sub : (nav.classList.contains('aberto') ? ham : null); fechaSub(); fechaMenu(); if(volta) volta.focus(); } });
 })();
 </script>
 <script>
