@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="legal.css?v=2026-10-22">
+<link rel="stylesheet" href="legal.css?v=2026-11-05">
 <style>
 /* complementos da Central de Ajuda (o resto vem de legal.css) */
 .busca{position:sticky;top:64px;z-index:40;background:var(--paper);padding:14px 0 12px;margin:20px 0 6px;border-bottom:1px solid var(--line);}
@@ -37,7 +37,9 @@ kbd{font:inherit;font-weight:700;background:var(--paper);border:1px solid var(--
 .oculto{display:none !important;}
 .sem-resultado{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:16px;}
 html{scroll-padding-top:230px;}   /* a busca fica fixa no topo: as perguntas abertas por link não ficam escondidas atrás dela */
-@media (max-width:640px){ details > div{padding:0 14px 12px 16px;} .busca{position:static;} html{scroll-padding-top:80px;} }
+@media (max-width:640px){ details > div{padding:0 14px 12px 16px;} .busca{position:static;} html{scroll-padding-top:80px;}
+  /* temas em 2 colunas e sem a descrição: menos rolagem até as perguntas */
+  .temas{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;} .temas a{padding:12px;font-size:14.5px;min-height:48px;} .temas a span{display:none;} }
 </style>
 </head>
 <body>
@@ -804,7 +806,7 @@ html{scroll-padding-top:230px;}   /* a busca fica fixa no topo: as perguntas abe
     </div></details>
 
     <details id="contato"><summary>Nada disso resolveu</summary><div>
-      <p>O Painel de Obras funciona por <b>autoatendimento</b>: tudo pode ser feito pelo próprio painel, seguindo esta Central de Ajuda. O e-mail <b>⟦E-MAIL DE CONTATO⟧</b> é reservado para:</p>
+      <p>O Painel de Obras funciona por <b>autoatendimento</b>: tudo pode ser feito pelo próprio painel, seguindo esta Central de Ajuda. O e-mail <b>paineldeobrasofc@gmail.com</b> é reservado para:</p>
       <ul>
         <li>cobrança indevida (em duplicidade ou com valor errado);</li>
         <li>cancelamento ou reembolso, quando o painel não estiver funcionando;</li>

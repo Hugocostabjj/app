@@ -76,5 +76,6 @@ tr:last-child td{border-bottom:none;}
 
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink-3);font-size:14px;}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;}
+footer nav{display:flex;flex-wrap:wrap;gap:2px 18px;}
+footer nav a{display:inline-block;padding:10px 0;}
 footer a{color:var(--ink-2);}
