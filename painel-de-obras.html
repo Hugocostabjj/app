@@ -6,7 +6,7 @@
 <!-- CONEXÃO COM O BANCO: cole aqui a Project URL e a chave PÚBLICA (anon ou publishable). Nunca a service_role. -->
 <meta name="supabase-url" content="https://livaqbvyqpkfmssqllfn.supabase.co">
 <meta name="supabase-key" content="sb_publishable_7LuBukdPaWlQF7b3k1EdQQ_pV_3_S2I">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cT7+iJ6UY1jPSYAwgGEOIpNCULwU1VDfHpv3woXJNHc=' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://*.supabase.co wss://*.supabase.co https://brasilapi.com.br https://open.cnpja.com; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6M6KofuvD4+lXUSjwtWjHFC0Ds+Tjxp+YZTeGI3KO1U=' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://*.supabase.co wss://*.supabase.co https://brasilapi.com.br https://open.cnpja.com; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel de Obras</title>
@@ -496,7 +496,7 @@ select.small{width:auto;padding:6px 8px;font-size:12px;border-radius:7px;}
 .sit{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;}
 .sit-teste{background:var(--accent-soft,#fce3d4);color:var(--accent-text);}
 .sit-em_dia,.sit-liberada{background:var(--good-soft);color:var(--good);}
-.sit-vencida{background:var(--warning-soft);color:var(--warning);}
+.sit-vencida,.sit-aguardando{background:var(--warning-soft);color:var(--warning);}
 .sit-bloqueada,.sit-cancelada{background:var(--critical-soft,#fbe1e1);color:var(--critical);}
 .assin-box{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--bg-surface-2);margin-bottom:16px;}
 .assin-box .assin-valor{font-size:22px;font-weight:800;margin:6px 0 2px;}
@@ -524,6 +524,8 @@ select.small{width:auto;padding:6px 8px;font-size:12px;border-radius:7px;}
 .dono-card span{display:block;font-size:12px;color:var(--ink-muted);}
 .dono-card b{display:block;font-size:20px;margin-top:4px;}
 .dono-cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-bottom:16px;}
+.dono-aprov{display:flex;gap:10px;align-items:flex-start;margin:-6px 0 14px;font-size:15px;cursor:pointer;}
+.dono-aprov input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent);}
 .dono-cfg .auth-field{margin:0;}
 .dono-sub{display:block;font-size:12px;color:var(--ink-muted);}
 #dlg-dono .usr-acoes{white-space:normal;min-width:190px;}
@@ -3678,6 +3680,12 @@ function renderAuth(){
     body='<p class="auth-docs">'+linkDoc('termos.html','Termos de Uso')+' · '+linkDoc('reembolso.html','Política de Reembolso')+' · '+linkDoc('privacidade.html','Política de Privacidade')+'</p>'+fieldAceite();
     btn='Aceitar e continuar';
     foot='<button type="button" class="auth-link" id="auth-sair">Sair</button>';
+  }else if(v==='aguardando'){
+    titulo='Cadastro em análise';
+    sub='Recebemos o cadastro'+(CTX?' da <b>'+esc(CTX.nome)+'</b>':'')+'. Vamos conferir os dados da empresa em até 1 dia útil. Depois disso, é só entrar de novo. O teste grátis começa a contar quando o cadastro for liberado.';
+    body='<p class="assin-nota">Conferimos cada empresa nova para evitar que alguém cadastre o CNPJ de outra.</p>';
+    btn='Verificar de novo';
+    foot='<button type="button" class="auth-link" id="auth-sair">Sair</button>';
   }else if(v==='inativo'){
     titulo='Acesso desativado';
     sub='Seu acesso'+(INATIVO_EM?' à <b>'+esc(INATIVO_EM)+'</b>':'')+' foi desativado pelo administrador da construtora. Para voltar a usar o painel, peça a ele para reativar o seu usuário.';
@@ -3838,6 +3846,7 @@ async function resendCode(){
 
 async function submitAuth(){
   if(authView==='assinatura'){ return gerarLinkBloqueado(); }
+  if(authView==='aguardando'){ return verificarAprovacao(); }
   if(authView==='perfil' && ONB){ authMsg(''); return avancarOnb(false); }
   if(authView==='pronto' && ONB){ return finalizarOnboarding(''); }
   var btn=document.getElementById('auth-btn'); if(!btn) return;
@@ -3912,6 +3921,7 @@ async function afterLogin(user){
   if(CTX && !meta.senha_definida){ authView='set-password'; return renderAuth(); }
   if(TERMOS_PUBLICADOS && meta.termos_versao !== TERMOS_VERSAO){ authView='aceite'; return renderAuth(); }
   if(!CTX){ authView='nova-construtora'; return renderAuth(); }
+  if(CTX.situacao==='aguardando'){ authView='aguardando'; return renderAuth(); }   // script 10: dono ainda não aprovou
   if(esc1.assinatura_ok === false){
     ASSIN_BLOQ = {situacao:CTX.situacao, link:null, pelo_dono:true, planos:[], plano:'', uso:{}};
     if(CTX.papel==='admin'){
@@ -4069,12 +4079,24 @@ async function criarConstrutora(sel){
   try{ var m = await supabaseClient.rpc('meu_acesso');
     var x = (m.data||[]).filter(function(y){ return y.construtora_id===r.data; })[0];
     if(x) CTX.situacao = String(x.assinatura_situacao||''); }catch(e){}
+  if(CTX.situacao==='aguardando'){ tocarAtividade(); authView='aguardando'; return renderAuth(); }   // script 10: espera a aprovação do dono
   STATE = estadoVazio();
   await doPersist();
   // segue para as perguntas do cadastro guiado; o painel abre no "Tudo pronto"
   ONB = {passo:0, trabalho:null, obras:null, controle:null, obra:null};
   tocarAtividade();
   authView='perfil'; renderAuth();
+}
+
+// tela "Cadastro em análise": confere de novo se o dono já aprovou
+async function verificarAprovacao(){
+  var b=document.getElementById('auth-btn'); if(b) b.disabled=true;
+  try{
+    var u=await supabaseClient.auth.getUser(); if(u.error || !u.data || !u.data.user) throw u.error||new Error('sessão');
+    await afterLogin(u.data.user);
+    if(authView==='aguardando') authMsg('O cadastro ainda está em análise. Tente de novo mais tarde.');
+  }catch(e){ authMsg(traduzErro(e)); }
+  var b2=document.getElementById('auth-btn'); if(b2) b2.disabled=false;
 }
 
 function startApp(){
@@ -4332,7 +4354,7 @@ function renderPerfil(pedirCnpj){
 
 
 /* ============================== assinatura (Asaas) ============================== */
-var SIT_TXT = {teste:'Teste grátis', em_dia:'Em dia', vencida:'Vencida', bloqueada:'Bloqueada', cancelada:'Cancelada', liberada:'Liberada'};
+var SIT_TXT = {teste:'Teste grátis', em_dia:'Em dia', vencida:'Vencida', bloqueada:'Bloqueada', cancelada:'Cancelada', liberada:'Liberada', aguardando:'Aguardando aprovação'};
 var FAT_TXT = {PENDING:'Em aberto', OVERDUE:'Vencida', RECEIVED:'Paga', CONFIRMED:'Paga', RECEIVED_IN_CASH:'Paga', REFUNDED:'Estornada',
   REFUND_REQUESTED:'Estorno pedido', CHARGEBACK_REQUESTED:'Contestada', CHARGEBACK_DISPUTE:'Contestada', AWAITING_CHARGEBACK_REVERSAL:'Contestada', DUNNING_REQUESTED:'Em cobrança', AWAITING_RISK_ANALYSIS:'Em análise'};
 var FORMA_TXT = {PIX:'Pix', BOLETO:'Boleto', CREDIT_CARD:'Cartão', UNDEFINED:'A escolher'};
@@ -4600,7 +4622,7 @@ function renderDono(){
   var inad=(cont.vencida||0)+lista.filter(function(c){ return c.situacao==='bloqueada' && c.ultimo_pagamento; }).length;
   var q=DONO.busca.trim().toLowerCase();
   var filtrada=lista.filter(function(c){ return !q || [c.nome,c.razao_social,c.cnpj,c.admin_email].some(function(x){ return String(x||'').toLowerCase().indexOf(q)>=0; }); });
-  var cards='<div class="dono-cards">' +
+  var cards=(cont.aguardando?'<p class="auth-msg err" role="status" style="margin:0 0 12px"><b>'+cont.aguardando+' construtora'+(cont.aguardando===1?'':'s')+' aguardando aprovação.</b> Confira o CNPJ e o e-mail de quem cadastrou e clique em Aprovar ou Recusar.</p>':'') + '<div class="dono-cards">' +
     '<div class="dono-card"><span>Receita mensal (MRR)</span><b>'+esc(fmtBRL(mrr))+'</b></div>' +
     '<div class="dono-card"><span>Recebido neste mês</span><b>'+esc(fmtBRL(+d.recebido_mes||0))+'</b></div>' +
     '<div class="dono-card"><span>Em dia</span><b>'+((cont.em_dia||0))+'</b></div>' +
@@ -4611,7 +4633,9 @@ function renderDono(){
     '<div class="auth-field"><label for="cfg-valor">Mensalidade (R$)</label><input id="cfg-valor" inputmode="decimal" value="'+esc(String(cfg.valor_mensal||'').replace('.',','))+'"></div>' +
     '<div class="auth-field"><label for="cfg-teste">Dias de teste grátis</label><input id="cfg-teste" inputmode="numeric" value="'+esc(cfg.dias_teste)+'"></div>' +
     '<div class="auth-field"><label for="cfg-tol">Dias de tolerância</label><input id="cfg-tol" inputmode="numeric" value="'+esc(cfg.dias_tolerancia)+'"></div>' +
-    '<button type="submit" class="btn">Salvar valores</button></form><div class="auth-msg" id="dono-msg"></div>';
+    '<button type="submit" class="btn">Salvar valores</button></form>' +
+    '<label class="dono-aprov"><input type="checkbox" id="cfg-aprovacao"'+(cfg.exigir_aprovacao?' checked':'')+(cfg.exigir_aprovacao===undefined?' disabled':'')+'> Exigir aprovação de construtoras novas (o teste só começa depois que você aprovar)</label>' +
+    '<div class="auth-msg" id="dono-msg"></div>';
   // planos (script 09): valor e limites; obras vazio = sem limite
   var planosDono = d.planos||[];
   var nomePlano = {}; planosDono.forEach(function(p){ nomePlano[p.codigo]=p.nome; });
@@ -4627,12 +4651,14 @@ function renderDono(){
     '<div class="usr-table"><table><thead><tr><th>Construtora</th><th>Administrador</th><th>Situação</th><th>Acesso até</th><th>Último pag.</th><th>Valor</th><th>Ações</th></tr></thead><tbody>' +
     (filtrada.length ? filtrada.map(function(c){
       var ate = c.situacao==='liberada' ? c.liberado_ate : (c.situacao==='teste' ? c.teste_ate : (c.acesso_ate||c.teste_ate));
-      var ac = '<button class="usr-mini" data-dono="liberar_ate" data-id="'+esc(c.id)+'">Liberar até…</button>' +
+      var ac = (c.situacao==='aguardando' ? '<button class="usr-mini" data-dono="aprovar" data-id="'+esc(c.id)+'" data-nome="'+esc(c.nome)+'">Aprovar</button>' +
+               '<button class="usr-mini del" data-dono="recusar" data-id="'+esc(c.id)+'" data-nome="'+esc(c.nome)+'">Recusar</button>' : '') +
+               '<button class="usr-mini" data-dono="liberar_ate" data-id="'+esc(c.id)+'">Liberar até…</button>' +
                '<button class="usr-mini" data-dono="estender_dias" data-id="'+esc(c.id)+'">+ Dias…</button>' +
                '<button class="usr-mini" data-dono="valor" data-id="'+esc(c.id)+'">Valor…</button>' +
                (c.liberado_ate?'<button class="usr-mini" data-dono="remover_liberacao" data-id="'+esc(c.id)+'">Tirar liberação</button>':'') +
-               (c.cancelada?'<button class="usr-mini" data-dono="reativar" data-id="'+esc(c.id)+'">Reativar</button>':'<button class="usr-mini del" data-dono="cancelar" data-id="'+esc(c.id)+'" data-nome="'+esc(c.nome)+'">Cancelar</button>');
-      return '<tr><td><b>'+esc(c.nome)+'</b><span class="dono-sub">'+esc(c.cnpj?cnpjMascara(c.cnpj):'sem CNPJ')+' · '+esc(c.usuarios)+' usuário'+(+c.usuarios===1?'':'s')+'</span></td>' +
+               (c.situacao==='aguardando'?'':c.cancelada?'<button class="usr-mini" data-dono="reativar" data-id="'+esc(c.id)+'">Reativar</button>':'<button class="usr-mini del" data-dono="cancelar" data-id="'+esc(c.id)+'" data-nome="'+esc(c.nome)+'">Cancelar</button>');
+      return '<tr><td><b>'+esc(c.nome)+'</b><span class="dono-sub">'+esc(c.cnpj?cnpjMascara(c.cnpj):(c.cnpj_recusado?'CNPJ recusado: '+cnpjMascara(c.cnpj_recusado):'sem CNPJ'))+' · '+esc(c.usuarios)+' usuário'+(+c.usuarios===1?'':'s')+'</span></td>' +
         '<td>'+esc(c.admin_email||'')+'</td><td>'+sitPill(c.situacao)+'</td><td>'+esc(dtBR(ate))+'</td><td>'+esc(dtBR(c.ultimo_pagamento))+'</td>' +
         '<td>'+esc(fmtBRL(+c.valor||0))+(c.plano?'<span class="dono-sub">'+esc(nomePlano[c.plano]||c.plano)+'</span>':(c.situacao==='teste'?'<span class="dono-sub">teste (Completo)</span>':''))+'</td><td class="usr-acoes">'+ac+'</td></tr>';
     }).join('') : '<tr><td colspan="7" style="color:var(--ink-muted);padding:16px 10px">Nenhuma construtora.</td></tr>') +
@@ -4653,6 +4679,11 @@ function renderDono(){
     if(r.error){ bt.disabled=false; m.textContent=traduzErro(r.error); m.className='auth-msg err'; return; }
     await carregarDono(); var m2=document.getElementById('dono-pl-msg'); if(m2){ m2.textContent='Plano salvo.'; m2.className='auth-msg ok'; }
   }; });
+  var ap=document.getElementById('cfg-aprovacao'); if(ap) ap.onchange=async function(){
+    ap.disabled=true; var r=await supabaseClient.rpc('dono_exigir_aprovacao',{p_ligar:ap.checked});
+    if(r.error){ alert(traduzErro(r.error)); } await carregarDono();
+    var m2=document.getElementById('dono-msg'); if(m2 && !r.error){ m2.textContent=ap.checked?'Aprovação ligada: construtoras novas esperam a sua liberação.':'Aprovação desligada: construtoras novas entram direto no teste.'; m2.className='auth-msg ok'; }
+  };
   var qi=document.getElementById('dono-q'); qi.oninput=function(){ DONO.busca=qi.value; renderDono(); var q2=document.getElementById('dono-q'); if(q2){ q2.focus(); q2.setSelectionRange(q2.value.length,q2.value.length); } };
   Array.prototype.forEach.call(b.querySelectorAll('[data-dono]'), function(el){ el.onclick=function(){ acaoDono(el.dataset.id, el.dataset.dono, el.dataset.nome); }; });
 }
@@ -4661,6 +4692,8 @@ async function acaoDono(id, acao, nome){
   if(acao==='liberar_ate'){ var s=prompt('Liberar o acesso até qual data? (dd/mm/aaaa)'); if(!s) return; var mm=s.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if(!mm) return alert('Data inválida. Use dd/mm/aaaa.'); valor=mm[3]+'-'+mm[2]+'-'+mm[1]; }
   else if(acao==='estender_dias'){ var n=prompt('Estender o acesso por quantos dias? (1 a 365)'); if(!n) return; n=parseInt(n,10); if(!(n>=1&&n<=365)) return alert('Informe de 1 a 365 dias.'); valor=String(n); }
   else if(acao==='valor'){ var vv=prompt('Novo valor da mensalidade desta construtora (R$):'); if(!vv) return; vv=parseFloat(vv.replace(/\./g,'').replace(',','.')); if(!(vv>0)) return alert('Valor inválido.'); valor=String(vv); }
+  else if(acao==='aprovar'){ if(!confirm('Aprovar '+(nome||'esta construtora')+'? O teste grátis começa a contar agora.')) return; }
+  else if(acao==='recusar'){ if(!confirm('Recusar '+(nome||'esta construtora')+'? O acesso fica bloqueado e o CNPJ é liberado para a empresa verdadeira se cadastrar.')) return; }
   else if(acao==='cancelar'){ if(!confirm('Cancelar a assinatura de '+(nome||'esta construtora')+'? O acesso é bloqueado na hora (os dados ficam guardados).')) return; }
   var r=await supabaseClient.rpc('dono_acao',{p_cid:id, p_acao:acao, p_valor:valor});
   if(r.error) alert(traduzErro(r.error));
